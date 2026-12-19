@@ -1,0 +1,5 @@
+time,complaint,ai_level,nurse_level,action,reason
+2026-10-30 22:51:45,"subah se seene mein bhaari dard hai, baayen haath tak ja raha hai, thanda pasina",2,1,override,
+2026-10-30 22:51:49,"subah se seene mein bhaari dard hai, baayen haath tak ja raha hai, thanda pasina",2,2,accept,
+2026-12-13 17:01:51,fever,1,1,override,
+2026-12-17 08:17:57,,3,2,override,snake bite also

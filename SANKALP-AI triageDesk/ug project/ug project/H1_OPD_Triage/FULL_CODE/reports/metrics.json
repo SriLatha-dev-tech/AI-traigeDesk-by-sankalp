@@ -1,0 +1,1535 @@
+{
+  "generated": "2026-10-30 22:40",
+  "settings": {
+    "alpha": 1.5,
+    "abstain_bias": 0.3,
+    "rule_max_level": 2,
+    "folds": 5
+  },
+  "oof": {
+    "primary_score": 0.933328,
+    "emergency_recall": 0.975439,
+    "n_true_emergencies": 855,
+    "n_missed_emergencies": 21,
+    "normalised_safety_score": 0.927647,
+    "team_cost": 2314.0,
+    "reference_cost_all_level4": 31982.0,
+    "department_accuracy": 0.956868,
+    "red_flag_micro_f1": 0.859649,
+    "red_flag_precision": 0.903471,
+    "red_flag_recall": 0.819882,
+    "exact_level_accuracy_non_abstained": 0.948223,
+    "n_abstain": 635,
+    "n_abstain_on_unassessable": 413,
+    "n_unassessable_in_truth": 413,
+    "n_under_triage_non_emergency": 224,
+    "n_over_triage": 794,
+    "cost_breakdown": {
+      "missed_emergencies": 420.0,
+      "under_triage_non_emergency": 490.0,
+      "over_triage": 1107.0,
+      "abstain": 297.0
+    },
+    "confusion_true_by_pred": {
+      "1": {
+        "1": 47,
+        "2": 39,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "ABSTAIN": 3
+      },
+      "2": {
+        "1": 2,
+        "2": 707,
+        "3": 10,
+        "4": 9,
+        "5": 2,
+        "ABSTAIN": 36
+      },
+      "3": {
+        "1": 5,
+        "2": 279,
+        "3": 3396,
+        "4": 163,
+        "5": 21,
+        "ABSTAIN": 95
+      },
+      "4": {
+        "1": 25,
+        "2": 100,
+        "3": 65,
+        "4": 9159,
+        "5": 40,
+        "ABSTAIN": 288
+      },
+      "5": {
+        "1": 20,
+        "2": 43,
+        "3": 14,
+        "4": 241,
+        "5": 6433,
+        "ABSTAIN": 213
+      }
+    }
+  },
+  "time_split": {
+    "primary_score": 0.927177,
+    "emergency_recall": 0.972093,
+    "n_true_emergencies": 215,
+    "n_missed_emergencies": 6,
+    "normalised_safety_score": 0.925131,
+    "team_cost": 612.5,
+    "reference_cost_all_level4": 8181.0,
+    "department_accuracy": 0.954486,
+    "red_flag_micro_f1": 0.822314,
+    "red_flag_precision": 0.865217,
+    "red_flag_recall": 0.783465,
+    "exact_level_accuracy_non_abstained": 0.946684,
+    "n_abstain": 150,
+    "n_abstain_on_unassessable": 99,
+    "n_unassessable_in_truth": 99,
+    "n_under_triage_non_emergency": 56,
+    "n_over_triage": 213,
+    "cost_breakdown": {
+      "missed_emergencies": 120.0,
+      "under_triage_non_emergency": 120.0,
+      "over_triage": 308.0,
+      "abstain": 64.5
+    },
+    "confusion_true_by_pred": {
+      "1": {
+        "1": 8,
+        "2": 12,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "ABSTAIN": 0
+      },
+      "2": {
+        "1": 0,
+        "2": 177,
+        "3": 5,
+        "4": 1,
+        "5": 0,
+        "ABSTAIN": 12
+      },
+      "3": {
+        "1": 2,
+        "2": 68,
+        "3": 908,
+        "4": 43,
+        "5": 4,
+        "ABSTAIN": 21
+      },
+      "4": {
+        "1": 8,
+        "2": 24,
+        "3": 16,
+        "4": 2368,
+        "5": 9,
+        "ABSTAIN": 58
+      },
+      "5": {
+        "1": 7,
+        "2": 15,
+        "3": 2,
+        "4": 71,
+        "5": 1635,
+        "ABSTAIN": 59
+      }
+    }
+  },
+  "baseline": {
+    "primary_score": 0.464522,
+    "emergency_recall": 0.554386,
+    "n_true_emergencies": 855,
+    "n_missed_emergencies": 381,
+    "normalised_safety_score": 0.42033,
+    "team_cost": 18539.0,
+    "reference_cost_all_level4": 31982.0,
+    "department_accuracy": 0.649178,
+    "red_flag_micro_f1": 0.365285,
+    "red_flag_precision": 0.534091,
+    "red_flag_recall": 0.277559,
+    "exact_level_accuracy_non_abstained": 0.62617,
+    "n_abstain": 293,
+    "n_abstain_on_unassessable": 293,
+    "n_unassessable_in_truth": 413,
+    "n_under_triage_non_emergency": 2496,
+    "n_over_triage": 5006,
+    "cost_breakdown": {
+      "missed_emergencies": 7620.0,
+      "under_triage_non_emergency": 5246.0,
+      "over_triage": 5673.0,
+      "abstain": 0.0
+    },
+    "confusion_true_by_pred": {
+      "1": {
+        "1": 47,
+        "2": 28,
+        "3": 3,
+        "4": 10,
+        "5": 0,
+        "ABSTAIN": 1
+      },
+      "2": {
+        "1": 1,
+        "2": 388,
+        "3": 56,
+        "4": 293,
+        "5": 19,
+        "ABSTAIN": 9
+      },
+      "3": {
+        "1": 4,
+        "2": 94,
+        "3": 1659,
+        "4": 2006,
+        "5": 127,
+        "ABSTAIN": 69
+      },
+      "4": {
+        "1": 19,
+        "2": 70,
+        "3": 128,
+        "4": 8980,
+        "5": 363,
+        "ABSTAIN": 117
+      },
+      "5": {
+        "1": 20,
+        "2": 128,
+        "3": 240,
+        "4": 4302,
+        "5": 2177,
+        "ABSTAIN": 97
+      }
+    }
+  },
+  "plain_accuracy_model": {
+    "primary_score": 0.852664,
+    "emergency_recall": 0.807018,
+    "n_true_emergencies": 855,
+    "n_missed_emergencies": 165,
+    "normalised_safety_score": 0.849384,
+    "team_cost": 4817.0,
+    "reference_cost_all_level4": 31982.0,
+    "department_accuracy": 0.956088,
+    "red_flag_micro_f1": 0.860215,
+    "red_flag_precision": 0.896478,
+    "red_flag_recall": 0.826772,
+    "exact_level_accuracy_non_abstained": 0.95367,
+    "n_abstain": 0,
+    "n_abstain_on_unassessable": 0,
+    "n_unassessable_in_truth": 413,
+    "n_under_triage_non_emergency": 508,
+    "n_over_triage": 297,
+    "cost_breakdown": {
+      "missed_emergencies": 3300.0,
+      "under_triage_non_emergency": 1168.0,
+      "over_triage": 349.0,
+      "abstain": 0.0
+    },
+    "confusion_true_by_pred": {
+      "1": {
+        "1": 58,
+        "2": 24,
+        "3": 2,
+        "4": 4,
+        "5": 1
+      },
+      "2": {
+        "1": 10,
+        "2": 598,
+        "3": 62,
+        "4": 64,
+        "5": 32
+      },
+      "3": {
+        "1": 0,
+        "2": 14,
+        "3": 3628,
+        "4": 241,
+        "5": 76
+      },
+      "4": {
+        "1": 0,
+        "2": 11,
+        "3": 57,
+        "4": 9418,
+        "5": 191
+      },
+      "5": {
+        "1": 3,
+        "2": 9,
+        "3": 24,
+        "4": 169,
+        "5": 6759
+      }
+    }
+  },
+  "no_rule_layer": {
+    "primary_score": 0.932675,
+    "emergency_recall": 0.966082,
+    "n_true_emergencies": 855,
+    "n_missed_emergencies": 29,
+    "normalised_safety_score": 0.931884,
+    "team_cost": 2178.5,
+    "reference_cost_all_level4": 31982.0,
+    "department_accuracy": 0.961742,
+    "red_flag_micro_f1": 0.841547,
+    "red_flag_precision": 0.911596,
+    "red_flag_recall": 0.781496,
+    "exact_level_accuracy_non_abstained": 0.951059,
+    "n_abstain": 675,
+    "n_abstain_on_unassessable": 413,
+    "n_unassessable_in_truth": 413,
+    "n_under_triage_non_emergency": 225,
+    "n_over_triage": 678,
+    "cost_breakdown": {
+      "missed_emergencies": 580.0,
+      "under_triage_non_emergency": 492.0,
+      "over_triage": 784.0,
+      "abstain": 322.5
+    },
+    "confusion_true_by_pred": {
+      "1": {
+        "2": 85,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "ABSTAIN": 4
+      },
+      "2": {
+        "2": 679,
+        "3": 11,
+        "4": 15,
+        "5": 3,
+        "ABSTAIN": 58
+      },
+      "3": {
+        "2": 280,
+        "3": 3399,
+        "4": 164,
+        "5": 21,
+        "ABSTAIN": 95
+      },
+      "4": {
+        "2": 62,
+        "3": 65,
+        "4": 9214,
+        "5": 40,
+        "ABSTAIN": 296
+      },
+      "5": {
+        "2": 15,
+        "3": 14,
+        "4": 242,
+        "5": 6471,
+        "ABSTAIN": 222
+      }
+    }
+  },
+  "tuning_grid": [
+    {
+      "rule_max_level": 2,
+      "alpha": 0.5,
+      "abstain_bias": 0.0,
+      "primary": 0.918489,
+      "recall": 0.947368,
+      "safety": 0.924286,
+      "n_abstain": 725
+    },
+    {
+      "rule_max_level": 2,
+      "alpha": 0.5,
+      "abstain_bias": 0.3,
+      "primary": 0.92241,
+      "recall": 0.940351,
+      "safety": 0.921831,
+      "n_abstain": 542
+    },
+    {
+      "rule_max_level": 2,
+      "alpha": 0.5,
+      "abstain_bias": 0.6,
+      "primary": 0.920618,
+      "recall": 0.934503,
+      "safety": 0.918814,
+      "n_abstain": 471
+    },
+    {
+      "rule_max_level": 2,
+      "alpha": 0.5,
+      "abstain_bias": 1.0,
+      "primary": 0.918601,
+      "recall": 0.930994,
+      "safety": 0.916672,
+      "n_abstain": 431
+    },
+    {
+      "rule_max_level": 2,
+      "alpha": 0.5,
+      "abstain_bias": 1.5,
+      "primary": 0.918362,
+      "recall": 0.930994,
+      "safety": 0.91625,
+      "n_abstain": 414
+    },
+    {
+      "rule_max_level": 2,
+      "alpha": 0.75,
+      "abstain_bias": 0.0,
+      "primary": 0.925577,
+      "recall": 0.959064,
+      "safety": 0.927225,
+      "n_abstain": 734
+    },
+    {
+      "rule_max_level": 2,
+      "alpha": 0.75,
+      "abstain_bias": 0.3,
+      "primary": 0.929078,
+      "recall": 0.955556,
+      "safety": 0.926662,
+      "n_abstain": 573
+    },
+    {
+      "rule_max_level": 2,
+      "alpha": 0.75,
+      "abstain_bias": 0.6,
+      "primary": 0.929267,
+      "recall": 0.954386,
+      "safety": 0.926474,
+      "n_abstain": 482
+    },
+    {
+      "rule_max_level": 2,
+      "alpha": 0.75,
+      "abstain_bias": 1.0,
+      "primary": 0.926228,
+      "recall": 0.949708,
+      "safety": 0.923379,
+      "n_abstain": 427
+    },
+    {
+      "rule_max_level": 2,
+      "alpha": 0.75,
+      "abstain_bias": 1.5,
+      "primary": 0.925979,
+      "recall": 0.949708,
+      "safety": 0.923082,
+      "n_abstain": 413
+    },
+    {
+      "rule_max_level": 2,
+      "alpha": 1.0,
+      "abstain_bias": 0.0,
+      "primary": 0.930723,
+      "recall": 0.97193,
+      "safety": 0.930305,
+      "n_abstain": 767
+    },
+    {
+      "rule_max_level": 2,
+      "alpha": 1.0,
+      "abstain_bias": 0.3,
+      "primary": 0.931901,
+      "recall": 0.964912,
+      "safety": 0.92846,
+      "n_abstain": 586
+    },
+    {
+      "rule_max_level": 2,
+      "alpha": 1.0,
+      "abstain_bias": 0.6,
+      "primary": 0.929972,
+      "recall": 0.961404,
+      "safety": 0.926255,
+      "n_abstain": 485
+    },
+    {
+      "rule_max_level": 2,
+      "alpha": 1.0,
+      "abstain_bias": 1.0,
+      "primary": 0.929436,
+      "recall": 0.961404,
+      "safety": 0.92563,
+      "n_abstain": 428
+    },
+    {
+      "rule_max_level": 2,
+      "alpha": 1.0,
+      "abstain_bias": 1.5,
+      "primary": 0.929068,
+      "recall": 0.961404,
+      "safety": 0.925255,
+      "n_abstain": 414
+    },
+    {
+      "rule_max_level": 2,
+      "alpha": 1.5,
+      "abstain_bias": 0.0,
+      "primary": 0.931022,
+      "recall": 0.977778,
+      "safety": 0.927162,
+      "n_abstain": 830
+    },
+    {
+      "rule_max_level": 2,
+      "alpha": 1.5,
+      "abstain_bias": 0.3,
+      "primary": 0.933328,
+      "recall": 0.975439,
+      "safety": 0.927647,
+      "n_abstain": 635
+    },
+    {
+      "rule_max_level": 2,
+      "alpha": 1.5,
+      "abstain_bias": 0.6,
+      "primary": 0.931151,
+      "recall": 0.973099,
+      "safety": 0.925802,
+      "n_abstain": 482
+    },
+    {
+      "rule_max_level": 2,
+      "alpha": 1.5,
+      "abstain_bias": 1.0,
+      "primary": 0.929893,
+      "recall": 0.97193,
+      "safety": 0.924458,
+      "n_abstain": 428
+    },
+    {
+      "rule_max_level": 2,
+      "alpha": 1.5,
+      "abstain_bias": 1.5,
+      "primary": 0.929567,
+      "recall": 0.97193,
+      "safety": 0.924004,
+      "n_abstain": 414
+    },
+    {
+      "rule_max_level": 2,
+      "alpha": 2.0,
+      "abstain_bias": 0.0,
+      "primary": 0.928092,
+      "recall": 0.978947,
+      "safety": 0.921237,
+      "n_abstain": 900
+    },
+    {
+      "rule_max_level": 2,
+      "alpha": 2.0,
+      "abstain_bias": 0.3,
+      "primary": 0.930927,
+      "recall": 0.978947,
+      "safety": 0.923332,
+      "n_abstain": 671
+    },
+    {
+      "rule_max_level": 2,
+      "alpha": 2.0,
+      "abstain_bias": 0.6,
+      "primary": 0.92879,
+      "recall": 0.977778,
+      "safety": 0.921581,
+      "n_abstain": 491
+    },
+    {
+      "rule_max_level": 2,
+      "alpha": 2.0,
+      "abstain_bias": 1.0,
+      "primary": 0.928228,
+      "recall": 0.977778,
+      "safety": 0.920987,
+      "n_abstain": 435
+    },
+    {
+      "rule_max_level": 2,
+      "alpha": 2.0,
+      "abstain_bias": 1.5,
+      "primary": 0.927837,
+      "recall": 0.977778,
+      "safety": 0.920533,
+      "n_abstain": 414
+    },
+    {
+      "rule_max_level": 2,
+      "alpha": 3.0,
+      "abstain_bias": 0.0,
+      "primary": 0.924291,
+      "recall": 0.983626,
+      "safety": 0.912638,
+      "n_abstain": 1013
+    },
+    {
+      "rule_max_level": 2,
+      "alpha": 3.0,
+      "abstain_bias": 0.3,
+      "primary": 0.92388,
+      "recall": 0.981287,
+      "safety": 0.912826,
+      "n_abstain": 707
+    },
+    {
+      "rule_max_level": 2,
+      "alpha": 3.0,
+      "abstain_bias": 0.6,
+      "primary": 0.921925,
+      "recall": 0.980117,
+      "safety": 0.911341,
+      "n_abstain": 509
+    },
+    {
+      "rule_max_level": 2,
+      "alpha": 3.0,
+      "abstain_bias": 1.0,
+      "primary": 0.921084,
+      "recall": 0.980117,
+      "safety": 0.910387,
+      "n_abstain": 436
+    },
+    {
+      "rule_max_level": 2,
+      "alpha": 3.0,
+      "abstain_bias": 1.5,
+      "primary": 0.920502,
+      "recall": 0.980117,
+      "safety": 0.909699,
+      "n_abstain": 413
+    },
+    {
+      "rule_max_level": 2,
+      "alpha": 5.0,
+      "abstain_bias": 0.0,
+      "primary": 0.91284,
+      "recall": 0.985965,
+      "safety": 0.894425,
+      "n_abstain": 1198
+    },
+    {
+      "rule_max_level": 2,
+      "alpha": 5.0,
+      "abstain_bias": 0.3,
+      "primary": 0.912179,
+      "recall": 0.984795,
+      "safety": 0.895332,
+      "n_abstain": 763
+    },
+    {
+      "rule_max_level": 2,
+      "alpha": 5.0,
+      "abstain_bias": 0.6,
+      "primary": 0.910551,
+      "recall": 0.984795,
+      "safety": 0.894144,
+      "n_abstain": 553
+    },
+    {
+      "rule_max_level": 2,
+      "alpha": 5.0,
+      "abstain_bias": 1.0,
+      "primary": 0.908961,
+      "recall": 0.984795,
+      "safety": 0.892096,
+      "n_abstain": 445
+    },
+    {
+      "rule_max_level": 2,
+      "alpha": 5.0,
+      "abstain_bias": 1.5,
+      "primary": 0.908053,
+      "recall": 0.984795,
+      "safety": 0.891064,
+      "n_abstain": 413
+    },
+    {
+      "rule_max_level": 3,
+      "alpha": 0.5,
+      "abstain_bias": 0.0,
+      "primary": 0.918489,
+      "recall": 0.947368,
+      "safety": 0.924286,
+      "n_abstain": 725
+    },
+    {
+      "rule_max_level": 3,
+      "alpha": 0.5,
+      "abstain_bias": 0.3,
+      "primary": 0.92241,
+      "recall": 0.940351,
+      "safety": 0.921831,
+      "n_abstain": 542
+    },
+    {
+      "rule_max_level": 3,
+      "alpha": 0.5,
+      "abstain_bias": 0.6,
+      "primary": 0.920618,
+      "recall": 0.934503,
+      "safety": 0.918814,
+      "n_abstain": 471
+    },
+    {
+      "rule_max_level": 3,
+      "alpha": 0.5,
+      "abstain_bias": 1.0,
+      "primary": 0.918601,
+      "recall": 0.930994,
+      "safety": 0.916672,
+      "n_abstain": 431
+    },
+    {
+      "rule_max_level": 3,
+      "alpha": 0.5,
+      "abstain_bias": 1.5,
+      "primary": 0.918362,
+      "recall": 0.930994,
+      "safety": 0.91625,
+      "n_abstain": 414
+    },
+    {
+      "rule_max_level": 3,
+      "alpha": 0.75,
+      "abstain_bias": 0.0,
+      "primary": 0.925577,
+      "recall": 0.959064,
+      "safety": 0.927225,
+      "n_abstain": 734
+    },
+    {
+      "rule_max_level": 3,
+      "alpha": 0.75,
+      "abstain_bias": 0.3,
+      "primary": 0.929078,
+      "recall": 0.955556,
+      "safety": 0.926662,
+      "n_abstain": 573
+    },
+    {
+      "rule_max_level": 3,
+      "alpha": 0.75,
+      "abstain_bias": 0.6,
+      "primary": 0.929267,
+      "recall": 0.954386,
+      "safety": 0.926474,
+      "n_abstain": 482
+    },
+    {
+      "rule_max_level": 3,
+      "alpha": 0.75,
+      "abstain_bias": 1.0,
+      "primary": 0.926228,
+      "recall": 0.949708,
+      "safety": 0.923379,
+      "n_abstain": 427
+    },
+    {
+      "rule_max_level": 3,
+      "alpha": 0.75,
+      "abstain_bias": 1.5,
+      "primary": 0.925979,
+      "recall": 0.949708,
+      "safety": 0.923082,
+      "n_abstain": 413
+    },
+    {
+      "rule_max_level": 3,
+      "alpha": 1.0,
+      "abstain_bias": 0.0,
+      "primary": 0.930723,
+      "recall": 0.97193,
+      "safety": 0.930305,
+      "n_abstain": 767
+    },
+    {
+      "rule_max_level": 3,
+      "alpha": 1.0,
+      "abstain_bias": 0.3,
+      "primary": 0.931901,
+      "recall": 0.964912,
+      "safety": 0.92846,
+      "n_abstain": 586
+    },
+    {
+      "rule_max_level": 3,
+      "alpha": 1.0,
+      "abstain_bias": 0.6,
+      "primary": 0.929972,
+      "recall": 0.961404,
+      "safety": 0.926255,
+      "n_abstain": 485
+    },
+    {
+      "rule_max_level": 3,
+      "alpha": 1.0,
+      "abstain_bias": 1.0,
+      "primary": 0.929436,
+      "recall": 0.961404,
+      "safety": 0.92563,
+      "n_abstain": 428
+    },
+    {
+      "rule_max_level": 3,
+      "alpha": 1.0,
+      "abstain_bias": 1.5,
+      "primary": 0.929068,
+      "recall": 0.961404,
+      "safety": 0.925255,
+      "n_abstain": 414
+    },
+    {
+      "rule_max_level": 3,
+      "alpha": 1.5,
+      "abstain_bias": 0.0,
+      "primary": 0.931022,
+      "recall": 0.977778,
+      "safety": 0.927162,
+      "n_abstain": 830
+    },
+    {
+      "rule_max_level": 3,
+      "alpha": 1.5,
+      "abstain_bias": 0.3,
+      "primary": 0.933328,
+      "recall": 0.975439,
+      "safety": 0.927647,
+      "n_abstain": 635
+    },
+    {
+      "rule_max_level": 3,
+      "alpha": 1.5,
+      "abstain_bias": 0.6,
+      "primary": 0.931151,
+      "recall": 0.973099,
+      "safety": 0.925802,
+      "n_abstain": 482
+    },
+    {
+      "rule_max_level": 3,
+      "alpha": 1.5,
+      "abstain_bias": 1.0,
+      "primary": 0.929893,
+      "recall": 0.97193,
+      "safety": 0.924458,
+      "n_abstain": 428
+    },
+    {
+      "rule_max_level": 3,
+      "alpha": 1.5,
+      "abstain_bias": 1.5,
+      "primary": 0.929567,
+      "recall": 0.97193,
+      "safety": 0.924004,
+      "n_abstain": 414
+    },
+    {
+      "rule_max_level": 3,
+      "alpha": 2.0,
+      "abstain_bias": 0.0,
+      "primary": 0.928092,
+      "recall": 0.978947,
+      "safety": 0.921237,
+      "n_abstain": 900
+    },
+    {
+      "rule_max_level": 3,
+      "alpha": 2.0,
+      "abstain_bias": 0.3,
+      "primary": 0.930927,
+      "recall": 0.978947,
+      "safety": 0.923332,
+      "n_abstain": 671
+    },
+    {
+      "rule_max_level": 3,
+      "alpha": 2.0,
+      "abstain_bias": 0.6,
+      "primary": 0.92879,
+      "recall": 0.977778,
+      "safety": 0.921581,
+      "n_abstain": 491
+    },
+    {
+      "rule_max_level": 3,
+      "alpha": 2.0,
+      "abstain_bias": 1.0,
+      "primary": 0.928228,
+      "recall": 0.977778,
+      "safety": 0.920987,
+      "n_abstain": 435
+    },
+    {
+      "rule_max_level": 3,
+      "alpha": 2.0,
+      "abstain_bias": 1.5,
+      "primary": 0.927837,
+      "recall": 0.977778,
+      "safety": 0.920533,
+      "n_abstain": 414
+    },
+    {
+      "rule_max_level": 3,
+      "alpha": 3.0,
+      "abstain_bias": 0.0,
+      "primary": 0.924291,
+      "recall": 0.983626,
+      "safety": 0.912638,
+      "n_abstain": 1013
+    },
+    {
+      "rule_max_level": 3,
+      "alpha": 3.0,
+      "abstain_bias": 0.3,
+      "primary": 0.92388,
+      "recall": 0.981287,
+      "safety": 0.912826,
+      "n_abstain": 707
+    },
+    {
+      "rule_max_level": 3,
+      "alpha": 3.0,
+      "abstain_bias": 0.6,
+      "primary": 0.921925,
+      "recall": 0.980117,
+      "safety": 0.911341,
+      "n_abstain": 509
+    },
+    {
+      "rule_max_level": 3,
+      "alpha": 3.0,
+      "abstain_bias": 1.0,
+      "primary": 0.921084,
+      "recall": 0.980117,
+      "safety": 0.910387,
+      "n_abstain": 436
+    },
+    {
+      "rule_max_level": 3,
+      "alpha": 3.0,
+      "abstain_bias": 1.5,
+      "primary": 0.920502,
+      "recall": 0.980117,
+      "safety": 0.909699,
+      "n_abstain": 413
+    },
+    {
+      "rule_max_level": 3,
+      "alpha": 5.0,
+      "abstain_bias": 0.0,
+      "primary": 0.91284,
+      "recall": 0.985965,
+      "safety": 0.894425,
+      "n_abstain": 1198
+    },
+    {
+      "rule_max_level": 3,
+      "alpha": 5.0,
+      "abstain_bias": 0.3,
+      "primary": 0.912179,
+      "recall": 0.984795,
+      "safety": 0.895332,
+      "n_abstain": 763
+    },
+    {
+      "rule_max_level": 3,
+      "alpha": 5.0,
+      "abstain_bias": 0.6,
+      "primary": 0.910551,
+      "recall": 0.984795,
+      "safety": 0.894144,
+      "n_abstain": 553
+    },
+    {
+      "rule_max_level": 3,
+      "alpha": 5.0,
+      "abstain_bias": 1.0,
+      "primary": 0.908961,
+      "recall": 0.984795,
+      "safety": 0.892096,
+      "n_abstain": 445
+    },
+    {
+      "rule_max_level": 3,
+      "alpha": 5.0,
+      "abstain_bias": 1.5,
+      "primary": 0.908053,
+      "recall": 0.984795,
+      "safety": 0.891064,
+      "n_abstain": 413
+    },
+    {
+      "rule_max_level": 4,
+      "alpha": 0.5,
+      "abstain_bias": 0.0,
+      "primary": 0.918489,
+      "recall": 0.947368,
+      "safety": 0.924286,
+      "n_abstain": 725
+    },
+    {
+      "rule_max_level": 4,
+      "alpha": 0.5,
+      "abstain_bias": 0.3,
+      "primary": 0.92241,
+      "recall": 0.940351,
+      "safety": 0.921831,
+      "n_abstain": 542
+    },
+    {
+      "rule_max_level": 4,
+      "alpha": 0.5,
+      "abstain_bias": 0.6,
+      "primary": 0.920618,
+      "recall": 0.934503,
+      "safety": 0.918814,
+      "n_abstain": 471
+    },
+    {
+      "rule_max_level": 4,
+      "alpha": 0.5,
+      "abstain_bias": 1.0,
+      "primary": 0.918601,
+      "recall": 0.930994,
+      "safety": 0.916672,
+      "n_abstain": 431
+    },
+    {
+      "rule_max_level": 4,
+      "alpha": 0.5,
+      "abstain_bias": 1.5,
+      "primary": 0.918362,
+      "recall": 0.930994,
+      "safety": 0.91625,
+      "n_abstain": 414
+    },
+    {
+      "rule_max_level": 4,
+      "alpha": 0.75,
+      "abstain_bias": 0.0,
+      "primary": 0.925577,
+      "recall": 0.959064,
+      "safety": 0.927225,
+      "n_abstain": 734
+    },
+    {
+      "rule_max_level": 4,
+      "alpha": 0.75,
+      "abstain_bias": 0.3,
+      "primary": 0.929078,
+      "recall": 0.955556,
+      "safety": 0.926662,
+      "n_abstain": 573
+    },
+    {
+      "rule_max_level": 4,
+      "alpha": 0.75,
+      "abstain_bias": 0.6,
+      "primary": 0.929267,
+      "recall": 0.954386,
+      "safety": 0.926474,
+      "n_abstain": 482
+    },
+    {
+      "rule_max_level": 4,
+      "alpha": 0.75,
+      "abstain_bias": 1.0,
+      "primary": 0.926228,
+      "recall": 0.949708,
+      "safety": 0.923379,
+      "n_abstain": 427
+    },
+    {
+      "rule_max_level": 4,
+      "alpha": 0.75,
+      "abstain_bias": 1.5,
+      "primary": 0.925979,
+      "recall": 0.949708,
+      "safety": 0.923082,
+      "n_abstain": 413
+    },
+    {
+      "rule_max_level": 4,
+      "alpha": 1.0,
+      "abstain_bias": 0.0,
+      "primary": 0.930723,
+      "recall": 0.97193,
+      "safety": 0.930305,
+      "n_abstain": 767
+    },
+    {
+      "rule_max_level": 4,
+      "alpha": 1.0,
+      "abstain_bias": 0.3,
+      "primary": 0.931901,
+      "recall": 0.964912,
+      "safety": 0.92846,
+      "n_abstain": 586
+    },
+    {
+      "rule_max_level": 4,
+      "alpha": 1.0,
+      "abstain_bias": 0.6,
+      "primary": 0.929972,
+      "recall": 0.961404,
+      "safety": 0.926255,
+      "n_abstain": 485
+    },
+    {
+      "rule_max_level": 4,
+      "alpha": 1.0,
+      "abstain_bias": 1.0,
+      "primary": 0.929436,
+      "recall": 0.961404,
+      "safety": 0.92563,
+      "n_abstain": 428
+    },
+    {
+      "rule_max_level": 4,
+      "alpha": 1.0,
+      "abstain_bias": 1.5,
+      "primary": 0.929068,
+      "recall": 0.961404,
+      "safety": 0.925255,
+      "n_abstain": 414
+    },
+    {
+      "rule_max_level": 4,
+      "alpha": 1.5,
+      "abstain_bias": 0.0,
+      "primary": 0.931022,
+      "recall": 0.977778,
+      "safety": 0.927162,
+      "n_abstain": 830
+    },
+    {
+      "rule_max_level": 4,
+      "alpha": 1.5,
+      "abstain_bias": 0.3,
+      "primary": 0.933328,
+      "recall": 0.975439,
+      "safety": 0.927647,
+      "n_abstain": 635
+    },
+    {
+      "rule_max_level": 4,
+      "alpha": 1.5,
+      "abstain_bias": 0.6,
+      "primary": 0.931151,
+      "recall": 0.973099,
+      "safety": 0.925802,
+      "n_abstain": 482
+    },
+    {
+      "rule_max_level": 4,
+      "alpha": 1.5,
+      "abstain_bias": 1.0,
+      "primary": 0.929893,
+      "recall": 0.97193,
+      "safety": 0.924458,
+      "n_abstain": 428
+    },
+    {
+      "rule_max_level": 4,
+      "alpha": 1.5,
+      "abstain_bias": 1.5,
+      "primary": 0.929567,
+      "recall": 0.97193,
+      "safety": 0.924004,
+      "n_abstain": 414
+    },
+    {
+      "rule_max_level": 4,
+      "alpha": 2.0,
+      "abstain_bias": 0.0,
+      "primary": 0.928092,
+      "recall": 0.978947,
+      "safety": 0.921237,
+      "n_abstain": 900
+    },
+    {
+      "rule_max_level": 4,
+      "alpha": 2.0,
+      "abstain_bias": 0.3,
+      "primary": 0.930927,
+      "recall": 0.978947,
+      "safety": 0.923332,
+      "n_abstain": 671
+    },
+    {
+      "rule_max_level": 4,
+      "alpha": 2.0,
+      "abstain_bias": 0.6,
+      "primary": 0.92879,
+      "recall": 0.977778,
+      "safety": 0.921581,
+      "n_abstain": 491
+    },
+    {
+      "rule_max_level": 4,
+      "alpha": 2.0,
+      "abstain_bias": 1.0,
+      "primary": 0.928228,
+      "recall": 0.977778,
+      "safety": 0.920987,
+      "n_abstain": 435
+    },
+    {
+      "rule_max_level": 4,
+      "alpha": 2.0,
+      "abstain_bias": 1.5,
+      "primary": 0.927837,
+      "recall": 0.977778,
+      "safety": 0.920533,
+      "n_abstain": 414
+    },
+    {
+      "rule_max_level": 4,
+      "alpha": 3.0,
+      "abstain_bias": 0.0,
+      "primary": 0.924291,
+      "recall": 0.983626,
+      "safety": 0.912638,
+      "n_abstain": 1013
+    },
+    {
+      "rule_max_level": 4,
+      "alpha": 3.0,
+      "abstain_bias": 0.3,
+      "primary": 0.92388,
+      "recall": 0.981287,
+      "safety": 0.912826,
+      "n_abstain": 707
+    },
+    {
+      "rule_max_level": 4,
+      "alpha": 3.0,
+      "abstain_bias": 0.6,
+      "primary": 0.921925,
+      "recall": 0.980117,
+      "safety": 0.911341,
+      "n_abstain": 509
+    },
+    {
+      "rule_max_level": 4,
+      "alpha": 3.0,
+      "abstain_bias": 1.0,
+      "primary": 0.921084,
+      "recall": 0.980117,
+      "safety": 0.910387,
+      "n_abstain": 436
+    },
+    {
+      "rule_max_level": 4,
+      "alpha": 3.0,
+      "abstain_bias": 1.5,
+      "primary": 0.920502,
+      "recall": 0.980117,
+      "safety": 0.909699,
+      "n_abstain": 413
+    },
+    {
+      "rule_max_level": 4,
+      "alpha": 5.0,
+      "abstain_bias": 0.0,
+      "primary": 0.91284,
+      "recall": 0.985965,
+      "safety": 0.894425,
+      "n_abstain": 1198
+    },
+    {
+      "rule_max_level": 4,
+      "alpha": 5.0,
+      "abstain_bias": 0.3,
+      "primary": 0.912179,
+      "recall": 0.984795,
+      "safety": 0.895332,
+      "n_abstain": 763
+    },
+    {
+      "rule_max_level": 4,
+      "alpha": 5.0,
+      "abstain_bias": 0.6,
+      "primary": 0.910551,
+      "recall": 0.984795,
+      "safety": 0.894144,
+      "n_abstain": 553
+    },
+    {
+      "rule_max_level": 4,
+      "alpha": 5.0,
+      "abstain_bias": 1.0,
+      "primary": 0.908961,
+      "recall": 0.984795,
+      "safety": 0.892096,
+      "n_abstain": 445
+    },
+    {
+      "rule_max_level": 4,
+      "alpha": 5.0,
+      "abstain_bias": 1.5,
+      "primary": 0.908053,
+      "recall": 0.984795,
+      "safety": 0.891064,
+      "n_abstain": 413
+    }
+  ],
+  "flag_thresholds": {
+    "RF_CHEST_PAIN_CARDIAC": 0.2,
+    "RF_STROKE_SIGNS": 0.3,
+    "RF_RESP_DISTRESS": 0.25,
+    "RF_ALTERED_SENSORIUM": 0.3,
+    "RF_SEIZURE": 0.35,
+    "RF_SEVERE_BLEEDING": 0.1,
+    "RF_PREGNANCY_BLEEDING": 0.2,
+    "RF_ECLAMPSIA_SIGNS": 0.1,
+    "RF_REDUCED_FETAL_MOVEMENT": 0.1,
+    "RF_POISONING": 0.25,
+    "RF_SNAKEBITE": 0.5,
+    "RF_SCORPION_STING": 0.1,
+    "RF_SEVERE_DEHYDRATION": 0.1,
+    "RF_HIGH_FEVER_INFANT": 0.1,
+    "RF_CHILD_DANGER_SIGNS": 0.4,
+    "RF_SEPSIS_SIGNS": 0.1,
+    "RF_MENINGITIS_SIGNS": 0.15,
+    "RF_DENGUE_WARNING": 0.2,
+    "RF_SUICIDAL": 0.2,
+    "RF_ACUTE_PSYCHOSIS_AGITATION": 0.1,
+    "RF_TRAUMA_MAJOR": 0.1,
+    "RF_ANAPHYLAXIS": 0.3,
+    "RF_DKA_SIGNS": 0.1,
+    "RF_HYPOGLYCAEMIA": 0.1,
+    "RF_ACUTE_ABDOMEN": 0.15,
+    "RF_THUNDERCLAP_HEADACHE": 0.1,
+    "RF_TESTICULAR_TORSION": 0.1,
+    "RF_EYE_EMERGENCY": 0.1
+  },
+  "hard_text_rules": {
+    "T2_SNAKEBITE": {
+      "rule": "Any snakebite (snake / saanp / saap / paambu / sap chavla / \u0938\u093e\u0901\u092a)",
+      "flag": "RF_SNAKEBITE",
+      "fires": 33,
+      "p_emergency_when_fired": 1.0,
+      "kept": true
+    },
+    "T2_POISON": {
+      "rule": "Pesticide / rat poison / kerosene / tablet overdose",
+      "flag": "RF_POISONING",
+      "fires": 26,
+      "p_emergency_when_fired": 1.0,
+      "kept": true
+    },
+    "T2_SEIZURE": {
+      "rule": "Fits / convulsions now or in the last hours (jhatke, daura, valippu)",
+      "flag": "RF_SEIZURE",
+      "fires": 57,
+      "p_emergency_when_fired": 1.0,
+      "kept": true
+    },
+    "T2_STROKE": {
+      "rule": "Face droop, one-sided weakness, slurred speech",
+      "flag": "RF_STROKE_SIGNS",
+      "fires": 19,
+      "p_emergency_when_fired": 1.0,
+      "kept": true
+    },
+    "T2_SUICIDAL": {
+      "rule": "Self-harm or suicidal intent",
+      "flag": "RF_SUICIDAL",
+      "fires": 20,
+      "p_emergency_when_fired": 1.0,
+      "kept": true
+    },
+    "T2_SCORPION": {
+      "rule": "Scorpion sting (bichhu / vinchu)",
+      "flag": "RF_SCORPION_STING",
+      "fires": 7,
+      "p_emergency_when_fired": 1.0,
+      "kept": true
+    },
+    "T2_FETAL": {
+      "rule": "Baby not moving in late pregnancy",
+      "flag": "RF_REDUCED_FETAL_MOVEMENT",
+      "fires": 9,
+      "p_emergency_when_fired": 1.0,
+      "kept": true
+    },
+    "T2_PPH": {
+      "rule": "Heavy bleeding after delivery / bleeding in pregnancy",
+      "flag": "RF_PREGNANCY_BLEEDING",
+      "fires": 10,
+      "p_emergency_when_fired": 1.0,
+      "kept": true
+    },
+    "T2_GI_BLEED": {
+      "rule": "Vomiting blood, black stools, coughing a lot of blood",
+      "flag": "RF_SEVERE_BLEEDING",
+      "fires": 10,
+      "p_emergency_when_fired": 1.0,
+      "kept": true
+    },
+    "T2_ANAPHYLAXIS": {
+      "rule": "Lip / tongue / face swelling or throat closing",
+      "flag": "RF_ANAPHYLAXIS",
+      "fires": 9,
+      "p_emergency_when_fired": 1.0,
+      "kept": true
+    },
+    "T2_HYPO": {
+      "rule": "Diabetic with low-sugar symptoms (sugar kam / after insulin)",
+      "flag": "RF_HYPOGLYCAEMIA",
+      "fires": 8,
+      "p_emergency_when_fired": 1.0,
+      "kept": true
+    },
+    "T2_THUNDERCLAP": {
+      "rule": "Sudden worst-ever headache (sar phat raha)",
+      "flag": "RF_THUNDERCLAP_HEADACHE",
+      "fires": 9,
+      "p_emergency_when_fired": 1.0,
+      "kept": true
+    },
+    "T2_TORSION": {
+      "rule": "Sudden severe testicular pain",
+      "flag": "RF_TESTICULAR_TORSION",
+      "fires": 5,
+      "p_emergency_when_fired": 1.0,
+      "kept": true
+    },
+    "T2_EYE": {
+      "rule": "Lime/chemical in eye or sudden loss of vision",
+      "flag": "RF_EYE_EMERGENCY",
+      "fires": 8,
+      "p_emergency_when_fired": 1.0,
+      "kept": true
+    },
+    "T2_DENGUE_BLEED": {
+      "rule": "Fever WITH bleeding gums / nose bleed / black stools (dengue warning)",
+      "flag": "RF_DENGUE_WARNING",
+      "fires": 25,
+      "p_emergency_when_fired": 0.6,
+      "kept": true
+    }
+  },
+  "escalation_rules": [
+    {
+      "id": "R1_SPO2_CRIT",
+      "level": 1,
+      "rule": "SpO2 < 85% (any age)"
+    },
+    {
+      "id": "R1_SHOCK_ADULT",
+      "level": 1,
+      "rule": "Systolic BP < 80 mmHg, age >= 10 y"
+    },
+    {
+      "id": "R1_SHOCK_CHILD",
+      "level": 1,
+      "rule": "Systolic BP below PALS limit, child < 10 y (<60 / <70 / <70+2*age)"
+    },
+    {
+      "id": "R1_BRADY_CHILD",
+      "level": 1,
+      "rule": "Heart rate < 60 /min, child < 8 y"
+    },
+    {
+      "id": "R2_SPO2",
+      "level": 2,
+      "rule": "SpO2 < 92% (any age)"
+    },
+    {
+      "id": "R2_HYPOTHERMIA",
+      "level": 2,
+      "rule": "Temperature <= 35.0 degC (any age)"
+    },
+    {
+      "id": "R2_HR_INFANT",
+      "level": 2,
+      "rule": "Heart rate > 180, age < 3 months"
+    },
+    {
+      "id": "R2_HR_TODDLER",
+      "level": 2,
+      "rule": "Heart rate > 160, age 3 months - 3 y"
+    },
+    {
+      "id": "R2_HR_CHILD",
+      "level": 2,
+      "rule": "Heart rate > 140, age 3 - 8 y"
+    },
+    {
+      "id": "R2_HR_SCHOOL",
+      "level": 2,
+      "rule": "Heart rate > 120 or <= 40, age 8 - 16 y"
+    },
+    {
+      "id": "R2_HR_ADULT",
+      "level": 2,
+      "rule": "Heart rate >= 131 or <= 40, age >= 16 y (NEWS2)"
+    },
+    {
+      "id": "R2_SBP_LOW",
+      "level": 2,
+      "rule": "Systolic BP <= 90 mmHg, age >= 10 y"
+    },
+    {
+      "id": "R2_SBP_HIGH",
+      "level": 2,
+      "rule": "Systolic BP >= 220 mmHg, age >= 16 y"
+    },
+    {
+      "id": "R2_PREG_BP",
+      "level": 2,
+      "rule": "Pregnant with BP >= 160 systolic or >= 110 diastolic"
+    },
+    {
+      "id": "R2_INFANT_FEVER",
+      "level": 2,
+      "rule": "Infant < 3 months with temperature >= 38.0 degC (RF_HIGH_FEVER_INFANT)"
+    },
+    {
+      "id": "R2_INFANT_COLD",
+      "level": 2,
+      "rule": "Infant < 3 months with temperature < 36.0 degC"
+    },
+    {
+      "id": "R3_SPO2",
+      "level": 3,
+      "rule": "SpO2 92-93%"
+    },
+    {
+      "id": "R3_FEVER",
+      "level": 3,
+      "rule": "Temperature >= 39.1 degC, age >= 3 months"
+    },
+    {
+      "id": "R3_HR_ADULT",
+      "level": 3,
+      "rule": "Heart rate 111-130, age >= 16 y"
+    },
+    {
+      "id": "R3_PREG_BP",
+      "level": 3,
+      "rule": "Pregnant with BP 140-159 / 90-109"
+    },
+    {
+      "id": "R4_INFANT_FLOOR",
+      "level": 4,
+      "rule": "Infant < 3 months is never Level 5"
+    }
+  ],
+  "latency_ms_per_case_batch": 0.266,
+  "test_level_distribution": {
+    "4": 4115,
+    "5": 2582,
+    "3": 1412,
+    "2": 447,
+    "ABSTAIN": 273,
+    "1": 43
+  },
+  "n_test": 8872
+}

@@ -1,0 +1,305 @@
+{
+  "doctors": 2,
+  "ageing_minutes_per_level": 60.0,
+  "days": 27,
+  "visits": 21455,
+  "fcfs_simulator_fidelity_mean_abs_error_min": 0.0,
+  "true_emergencies": {
+    "n": 855,
+    "fcfs_mean": 34.0,
+    "fcfs_median": 25.3,
+    "prio_mean": 0.6,
+    "prio_median": 0.3,
+    "fcfs_p90": 90.4,
+    "prio_p90": 0.7,
+    "pct_seen_15min_fcfs": 37.4,
+    "pct_seen_15min_prio": 99.8
+  },
+  "everyone": {
+    "n": 21455,
+    "fcfs_mean": 34.7,
+    "fcfs_median": 24.5,
+    "prio_mean": 34.8,
+    "prio_median": 6.0,
+    "fcfs_p90": 94.3,
+    "prio_p90": 108.3,
+    "pct_seen_15min_fcfs": 37.7,
+    "pct_seen_15min_prio": 57.9
+  },
+  "by_true_level": {
+    "1": {
+      "n": 89,
+      "fcfs_mean": 32.0,
+      "fcfs_median": 20.4,
+      "prio_mean": 0.3,
+      "prio_median": 0.2,
+      "fcfs_p90": 80.9,
+      "prio_p90": 0.6,
+      "pct_seen_15min_fcfs": 41.6,
+      "pct_seen_15min_prio": 100.0
+    },
+    "2": {
+      "n": 766,
+      "fcfs_mean": 34.2,
+      "fcfs_median": 25.8,
+      "prio_mean": 0.6,
+      "prio_median": 0.3,
+      "fcfs_p90": 90.8,
+      "prio_p90": 0.7,
+      "pct_seen_15min_fcfs": 36.9,
+      "pct_seen_15min_prio": 99.7
+    },
+    "3": {
+      "n": 3959,
+      "fcfs_mean": 33.9,
+      "fcfs_median": 23.5,
+      "prio_mean": 4.4,
+      "prio_median": 0.3,
+      "fcfs_p90": 88.0,
+      "prio_p90": 2.0,
+      "pct_seen_15min_fcfs": 38.6,
+      "pct_seen_15min_prio": 92.4
+    },
+    "4": {
+      "n": 9677,
+      "fcfs_mean": 35.0,
+      "fcfs_median": 24.4,
+      "prio_mean": 24.6,
+      "prio_median": 6.9,
+      "fcfs_p90": 98.0,
+      "prio_p90": 88.2,
+      "pct_seen_15min_fcfs": 37.6,
+      "pct_seen_15min_prio": 61.9
+    },
+    "5": {
+      "n": 6964,
+      "fcfs_mean": 35.0,
+      "fcfs_median": 25.1,
+      "prio_mean": 70.7,
+      "prio_median": 72.4,
+      "fcfs_p90": 93.5,
+      "prio_p90": 160.9,
+      "pct_seen_15min_fcfs": 37.3,
+      "pct_seen_15min_prio": 27.7
+    }
+  },
+  "per_day": [
+    {
+      "date": "2026-08-03",
+      "emerg_fcfs": 70.7,
+      "emerg_prio": 0.3,
+      "all_fcfs": 70.1,
+      "all_prio": 69.6,
+      "visits": 1124
+    },
+    {
+      "date": "2026-08-04",
+      "emerg_fcfs": 28.4,
+      "emerg_prio": 0.3,
+      "all_fcfs": 30.7,
+      "all_prio": 31.7,
+      "visits": 899
+    },
+    {
+      "date": "2026-08-05",
+      "emerg_fcfs": 18.5,
+      "emerg_prio": 0.3,
+      "all_fcfs": 19.1,
+      "all_prio": 19.4,
+      "visits": 821
+    },
+    {
+      "date": "2026-08-06",
+      "emerg_fcfs": 25.8,
+      "emerg_prio": 0.4,
+      "all_fcfs": 21.0,
+      "all_prio": 21.2,
+      "visits": 842
+    },
+    {
+      "date": "2026-08-07",
+      "emerg_fcfs": 19.8,
+      "emerg_prio": 0.3,
+      "all_fcfs": 20.0,
+      "all_prio": 20.0,
+      "visits": 827
+    },
+    {
+      "date": "2026-08-08",
+      "emerg_fcfs": 7.4,
+      "emerg_prio": 0.2,
+      "all_fcfs": 7.9,
+      "all_prio": 7.8,
+      "visits": 734
+    },
+    {
+      "date": "2026-08-09",
+      "emerg_fcfs": 0.2,
+      "emerg_prio": 0.1,
+      "all_fcfs": 0.2,
+      "all_prio": 0.2,
+      "visits": 249
+    },
+    {
+      "date": "2026-08-10",
+      "emerg_fcfs": 82.5,
+      "emerg_prio": 1.0,
+      "all_fcfs": 83.9,
+      "all_prio": 84.1,
+      "visits": 1165
+    },
+    {
+      "date": "2026-08-11",
+      "emerg_fcfs": 36.5,
+      "emerg_prio": 0.8,
+      "all_fcfs": 39.0,
+      "all_prio": 38.2,
+      "visits": 931
+    },
+    {
+      "date": "2026-08-12",
+      "emerg_fcfs": 34.4,
+      "emerg_prio": 0.3,
+      "all_fcfs": 33.7,
+      "all_prio": 33.9,
+      "visits": 872
+    },
+    {
+      "date": "2026-08-13",
+      "emerg_fcfs": 22.2,
+      "emerg_prio": 0.4,
+      "all_fcfs": 19.5,
+      "all_prio": 18.8,
+      "visits": 850
+    },
+    {
+      "date": "2026-08-14",
+      "emerg_fcfs": 17.3,
+      "emerg_prio": 0.3,
+      "all_fcfs": 21.8,
+      "all_prio": 21.2,
+      "visits": 833
+    },
+    {
+      "date": "2026-08-15",
+      "emerg_fcfs": 0.6,
+      "emerg_prio": 0.2,
+      "all_fcfs": 0.6,
+      "all_prio": 0.6,
+      "visits": 269
+    },
+    {
+      "date": "2026-08-16",
+      "emerg_fcfs": 0.5,
+      "emerg_prio": 0.3,
+      "all_fcfs": 1.1,
+      "all_prio": 1.1,
+      "visits": 274
+    },
+    {
+      "date": "2026-08-17",
+      "emerg_fcfs": 81.6,
+      "emerg_prio": 0.5,
+      "all_fcfs": 86.7,
+      "all_prio": 86.5,
+      "visits": 1156
+    },
+    {
+      "date": "2026-08-18",
+      "emerg_fcfs": 32.1,
+      "emerg_prio": 3.2,
+      "all_fcfs": 30.9,
+      "all_prio": 31.1,
+      "visits": 905
+    },
+    {
+      "date": "2026-08-19",
+      "emerg_fcfs": 14.6,
+      "emerg_prio": 0.7,
+      "all_fcfs": 14.5,
+      "all_prio": 15.0,
+      "visits": 806
+    },
+    {
+      "date": "2026-08-20",
+      "emerg_fcfs": 18.1,
+      "emerg_prio": 0.3,
+      "all_fcfs": 16.7,
+      "all_prio": 16.9,
+      "visits": 776
+    },
+    {
+      "date": "2026-08-21",
+      "emerg_fcfs": 24.4,
+      "emerg_prio": 0.3,
+      "all_fcfs": 20.1,
+      "all_prio": 20.2,
+      "visits": 821
+    },
+    {
+      "date": "2026-08-22",
+      "emerg_fcfs": 11.9,
+      "emerg_prio": 0.4,
+      "all_fcfs": 12.3,
+      "all_prio": 12.2,
+      "visits": 768
+    },
+    {
+      "date": "2026-08-23",
+      "emerg_fcfs": 0.3,
+      "emerg_prio": 0.2,
+      "all_fcfs": 0.2,
+      "all_prio": 0.2,
+      "visits": 257
+    },
+    {
+      "date": "2026-08-24",
+      "emerg_fcfs": 75.2,
+      "emerg_prio": 0.8,
+      "all_fcfs": 82.8,
+      "all_prio": 84.1,
+      "visits": 1142
+    },
+    {
+      "date": "2026-08-25",
+      "emerg_fcfs": 34.4,
+      "emerg_prio": 0.3,
+      "all_fcfs": 36.4,
+      "all_prio": 37.4,
+      "visits": 907
+    },
+    {
+      "date": "2026-08-26",
+      "emerg_fcfs": 42.7,
+      "emerg_prio": 0.3,
+      "all_fcfs": 41.5,
+      "all_prio": 41.6,
+      "visits": 942
+    },
+    {
+      "date": "2026-08-27",
+      "emerg_fcfs": 28.8,
+      "emerg_prio": 0.2,
+      "all_fcfs": 29.7,
+      "all_prio": 30.0,
+      "visits": 867
+    },
+    {
+      "date": "2026-08-28",
+      "emerg_fcfs": 1.2,
+      "emerg_prio": 0.3,
+      "all_fcfs": 1.4,
+      "all_prio": 1.5,
+      "visits": 656
+    },
+    {
+      "date": "2026-08-29",
+      "emerg_fcfs": 13.5,
+      "emerg_prio": 0.7,
+      "all_fcfs": 15.6,
+      "all_prio": 15.8,
+      "visits": 762
+    }
+  ],
+  "headline": "True emergencies: mean wait 34.0 min (FCFS) -> 0.6 min with triage (98% reduction); seen within 15 min 37.4% -> 99.8%"
+}

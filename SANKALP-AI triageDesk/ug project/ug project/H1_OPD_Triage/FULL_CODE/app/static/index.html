@@ -1,0 +1,1418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OPD Triage Assistant</title>
+<style>
+:root{
+  --bg:#f4f6f9; --panel:#ffffff; --ink:#18212f; --muted:#5f6b7a; --line:#dde3ea; --accent:#0f5fa8; --accent-soft:#e6f0fa;
+  --l1:#b3121b; --l2:#e2541b; --l3:#d9a400; --l4:#2f8f46; --l5:#2f6fb5; --ab:#6a3fb5;
+  --l1s:#fde8e9; --l2s:#fdeee6; --l3s:#fdf6dc; --l4s:#e5f4e9; --l5s:#e6effa; --abs:#efe8fa;
+  --shadow:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#0f141b; --panel:#171e28; --ink:#e7edf5; --muted:#9aa7b7; --line:#2a3443; --accent:#5aa7f0; --accent-soft:#1a2b40;
+    --l1s:#3a1418; --l2s:#3a2014; --l3s:#3a3110; --l4s:#13301c; --l5s:#142740; --abs:#28193d; --shadow:none;}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.bar{max-width:1320px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px}
+.brand small{font-weight:400;color:var(--muted);font-size:12px}
+.cross{width:22px;height:22px;border-radius:5px;background:var(--l1);position:relative}
+.cross:before,.cross:after{content:"";position:absolute;background:#fff;left:9px;top:4px;width:4px;height:14px}
+.cross:after{left:4px;top:9px;width:14px;height:4px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{border:0;background:none;color:var(--muted);padding:7px 11px;border-radius:7px;cursor:pointer;font:inherit;font-weight:600}
+nav button.on{background:var(--accent-soft);color:var(--accent)}
+.recall-pill{margin-left:auto;display:flex;gap:8px;align-items:center;background:var(--l4s);border:1px solid var(--l4);color:var(--ink);
+  padding:5px 10px;border-radius:999px;font-weight:600;font-size:13px}
+.recall-pill b{color:var(--l4);font-size:15px}
+main{max-width:1320px;margin:0 auto;padding:16px}
+.tab{display:none}.tab.on{display:block}
+.grid2{display:grid;grid-template-columns:minmax(330px,440px) 1fr;gap:16px}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
+.card h2{margin:0 0 12px;font-size:15px}
+.card h3{margin:16px 0 8px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+label{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-bottom:3px}
+input,select,textarea{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink);font:inherit}
+textarea{resize:vertical;min-height:66px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.row{display:grid;gap:8px;margin-bottom:9px}
+.r2{grid-template-columns:1fr 1fr}.r3{grid-template-columns:1fr 1fr 1fr}.r4{grid-template-columns:repeat(4,1fr)}
+.btn{border:0;background:var(--accent);color:#fff;padding:10px 14px;border-radius:8px;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:none;color:var(--accent);border:1px solid var(--accent)}
+.btn.sm{padding:6px 10px;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.hint{color:var(--muted);font-size:12px}
+.empty{color:var(--muted);text-align:center;padding:60px 20px}
+.verdict{border-radius:12px;padding:16px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.lvl{font-size:44px;font-weight:800;line-height:1;min-width:70px;text-align:center}
+.vtitle{font-size:20px;font-weight:800}
+.vsub{font-size:13px}
+.v1{background:var(--l1s);border:2px solid var(--l1)}.v1 .lvl,.v1 .vtitle{color:var(--l1)}
+.v2{background:var(--l2s);border:2px solid var(--l2)}.v2 .lvl,.v2 .vtitle{color:var(--l2)}
+.v3{background:var(--l3s);border:2px solid var(--l3)}.v3 .lvl,.v3 .vtitle{color:var(--l3)}
+.v4{background:var(--l4s);border:2px solid var(--l4)}.v4 .lvl,.v4 .vtitle{color:var(--l4)}
+.v5{background:var(--l5s);border:2px solid var(--l5)}.v5 .lvl,.v5 .vtitle{color:var(--l5)}
+.vA{background:var(--abs);border:2px solid var(--ab)}.vA .lvl,.vA .vtitle{color:var(--ab)}
+.dept{margin-left:auto;text-align:right}
+.dept b{font-size:16px;display:block}
+.override{margin-top:12px;border-left:4px solid var(--l1);background:var(--l1s);padding:10px 12px;border-radius:6px}
+.override b{color:var(--l1)}
+.flag{display:inline-flex;gap:6px;align-items:center;background:var(--l1s);color:var(--l1);border:1px solid var(--l1);border-radius:6px;padding:3px 8px;font-size:12px;font-weight:700}
+.ev{color:var(--muted);font-weight:400}
+.note{background:var(--l3s);border-left:4px solid var(--l3);padding:6px 10px;border-radius:6px;margin:4px 0;font-size:13px}
+.bars .b{display:grid;grid-template-columns:70px 1fr 50px;gap:8px;align-items:center;margin:3px 0;font-size:12px}
+.track{height:12px;background:var(--bg);border-radius:6px;overflow:hidden}
+.fill{height:100%;border-radius:6px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.kv div{background:var(--bg);border-radius:8px;padding:8px 10px}
+.kv span{display:block;font-size:11px;color:var(--muted)}
+.kv b{font-size:16px}
+.cols3{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:1050px){.cols3{grid-template-columns:1fr}}
+@media (max-width:700px){.r4{grid-template-columns:1fr 1fr}}
+.cols3>*{min-width:0}
+code{word-break:break-all}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:12px;font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.badge{display:inline-block;min-width:28px;text-align:center;border-radius:6px;padding:2px 7px;font-weight:800;color:#fff;font-size:12px}
+.b1{background:var(--l1)}.b2{background:var(--l2)}.b3{background:var(--l3);color:#222}.b4{background:var(--l4)}.b5{background:var(--l5)}.bA{background:var(--ab)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tile span{color:var(--muted);font-size:12px;font-weight:600}
+.tile b{display:block;font-size:30px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}
+.tile small{color:var(--muted)}
+.tile.hero{border:2px solid var(--l4);background:var(--l4s)}.tile.hero b{color:var(--l4);font-size:38px}
+.mt{margin-top:16px}
+.ours td{font-weight:700;background:var(--accent-soft)}
+.qwrap{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:900px){.qwrap{grid-template-columns:1fr}}
+.qitem{display:grid;grid-template-columns:34px 44px 1fr;gap:8px;align-items:center;padding:6px 8px;border-bottom:1px solid var(--line);font-size:13px}
+.qitem.em{background:var(--l1s)}
+.qitem .c{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tok{color:var(--muted);font-variant-numeric:tabular-nums}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.step{flex:1 1 150px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12px}
+.step b{display:block;font-size:13px;margin-bottom:3px}
+.step.r{border-color:var(--l1);background:var(--l1s)}
+.arrow{align-self:center;color:var(--muted);font-weight:800}
+svg text{fill:var(--muted);font-size:13px}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin:6px 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.toast{position:fixed;bottom:16px;right:16px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px;opacity:0;transition:.2s}
+.toast.on{opacity:1}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;font-size:11px}
+.disclaimer{font-size:12px;color:var(--muted);text-align:center;padding:14px}
+
+/* ========== Interactive Animations & Transitions (Enhancement Only) ========== */
+:root{
+  --td-ease:cubic-bezier(.22,1,.36,1);
+  --td-shadow-lift:0 8px 20px rgba(16,24,40,.08),0 2px 6px rgba(16,24,40,.06);
+  --td-shadow-btn:0 4px 12px rgba(16,24,40,.14);
+  --td-shadow-btn-press:0 1px 3px rgba(16,24,40,.1);
+  --td-shadow-sm:0 2px 8px rgba(16,24,40,.08);
+  --td-focus-ring:rgba(15,95,168,.18);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --td-shadow-lift:0 8px 22px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.25);
+    --td-shadow-btn:0 4px 14px rgba(0,0,0,.38);
+    --td-shadow-btn-press:0 1px 4px rgba(0,0,0,.3);
+    --td-shadow-sm:0 2px 10px rgba(0,0,0,.3);
+    --td-focus-ring:rgba(90,167,240,.24);
+  }
+}
+
+/* 1. Button & chip hover / click animations */
+.btn,.chip{
+  transition:transform .18s var(--td-ease),box-shadow .18s var(--td-ease),border-color .18s ease,color .18s ease,opacity .18s ease;
+}
+.btn:active:not(:disabled),.chip:active:not(:disabled){
+  transform:translateY(1px) scale(.975);
+  box-shadow:var(--td-shadow-btn-press);
+}
+
+/* 2. Card, metric tile & workflow step hover animations */
+.card,.tile,.step{
+  transition:transform .24s var(--td-ease),box-shadow .24s var(--td-ease);
+}
+
+/* 3. Navigation hover effects & animated underline indicator */
+.brand .cross{
+  transition:transform .24s var(--td-ease);
+}
+nav button{
+  position:relative;
+  transition:transform .2s var(--td-ease),color .2s ease,background-color .2s ease;
+}
+nav button::after{
+  content:"";
+  position:absolute;
+  left:11px;
+  right:11px;
+  bottom:3px;
+  height:2px;
+  border-radius:2px;
+  background:currentColor;
+  transform:scaleX(0);
+  transform-origin:center;
+  opacity:0;
+  transition:transform .22s var(--td-ease),opacity .2s ease;
+  pointer-events:none;
+}
+nav button:active{
+  transform:translateY(0) scale(.97);
+}
+
+/* 4. Input focus & transition interactions */
+input,select,textarea{
+  transition:box-shadow .2s var(--td-ease),outline-offset .16s ease,transform .18s var(--td-ease);
+}
+input:focus,select:focus,textarea:focus{
+  box-shadow:0 0 0 3px var(--td-focus-ring);
+  animation:td-focus-ring-in .22s var(--td-ease) backwards;
+}
+
+/* 5. Patient queue & priority badge interactions */
+.qitem{
+  transition:transform .18s var(--td-ease),box-shadow .18s var(--td-ease);
+  animation:td-fade-up .22s var(--td-ease) backwards;
+}
+.qitem:active{
+  transform:translateX(1px);
+}
+.badge{
+  transition:transform .18s var(--td-ease),box-shadow .18s var(--td-ease);
+}
+
+/* 6. Assessment result entrance animations */
+@keyframes td-fade-up{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes td-bar-grow{
+  from{transform:scaleX(0)}
+  to{transform:scaleX(1)}
+}
+@keyframes td-focus-ring-in{
+  from{box-shadow:0 0 0 0 var(--td-focus-ring)}
+  to{box-shadow:0 0 0 3px var(--td-focus-ring)}
+}
+#result > *{
+  animation:td-fade-up .28s var(--td-ease) backwards;
+}
+#result > :nth-child(2){animation-delay:.03s}
+#result > :nth-child(3){animation-delay:.05s}
+#result > :nth-child(4){animation-delay:.07s}
+#result > :nth-child(5){animation-delay:.09s}
+#result > :nth-child(6){animation-delay:.11s}
+#result > :nth-child(7){animation-delay:.13s}
+#result > :nth-child(n+8){animation-delay:.15s}
+#result .kv > div{
+  animation:td-fade-up .24s var(--td-ease) backwards;
+  transition:transform .18s var(--td-ease),box-shadow .18s var(--td-ease);
+}
+#result .kv > div:nth-child(2){animation-delay:.04s}
+#result .kv > div:nth-child(3){animation-delay:.07s}
+#result .kv > div:nth-child(4){animation-delay:.1s}
+#result .kv > div:nth-child(5){animation-delay:.13s}
+#result .flag{
+  animation:td-fade-up .22s var(--td-ease) backwards;
+  transition:transform .18s var(--td-ease),box-shadow .18s var(--td-ease);
+}
+#result .fill,.tab.on .fill{
+  transform-origin:left center;
+  animation:td-bar-grow .42s var(--td-ease) both;
+}
+
+/* 7. Page / tab transition effects */
+@keyframes td-tab-in{
+  from{opacity:0;transform:translateY(6px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.tab.on{
+  animation:td-tab-in .24s var(--td-ease) backwards;
+}
+
+/* 8. Magnetic buttons, cursor sheen, card spotlight & text/SVG interactions */
+:root{
+  --td-btn-glow:rgba(255,255,255,.24);
+  --td-ghost-glow:rgba(15,95,168,.11);
+  --td-spot-glow:rgba(15,95,168,.045);
+  --td-ring-color:rgba(15,95,168,.42);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --td-btn-glow:rgba(255,255,255,.2);
+    --td-ghost-glow:rgba(90,167,240,.16);
+    --td-spot-glow:rgba(90,167,240,.06);
+    --td-ring-color:rgba(90,167,240,.5);
+  }
+}
+
+/* Magnetic pull transform variables (driven softly by JS on fine pointers) */
+.btn,.chip,nav button{
+  --td-mag-x:0px;
+  --td-mag-y:0px;
+}
+.btn,.chip{
+  position:relative;
+  overflow:hidden;
+}
+.btn::before,.chip::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  background:radial-gradient(circle 92px at var(--td-gx,50%) var(--td-gy,50%),var(--td-btn-glow),transparent 70%);
+  opacity:0;
+  transition:opacity .22s ease;
+  pointer-events:none;
+}
+.btn.ghost::before,.chip::before{
+  background:radial-gradient(circle 84px at var(--td-gx,50%) var(--td-gy,50%),var(--td-ghost-glow),transparent 70%);
+}
+.btn[data-mag="on"],.chip[data-mag="on"],nav button[data-mag="on"]{
+  transition:transform .08s ease-out,box-shadow .18s var(--td-ease),border-color .18s ease,color .18s ease,background-color .2s ease;
+}
+.btn:not([data-mag="on"]),.chip:not([data-mag="on"]),nav button:not([data-mag="on"]){
+  transition:transform .34s var(--td-ease),box-shadow .22s var(--td-ease),border-color .18s ease,color .18s ease,background-color .2s ease;
+}
+.btn:active:not(:disabled),.chip:active:not(:disabled){
+  transform:translate3d(var(--td-mag-x),calc(var(--td-mag-y) + 1px),0) scale(.965);
+  box-shadow:var(--td-shadow-btn-press);
+}
+
+/* Subtle cursor spotlight overlay on cards/tiles/steps/verdict */
+.card,.tile,.step,.verdict{
+  position:relative;
+}
+.card::before,.tile::before,.step::before,.verdict::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  background:radial-gradient(circle 220px at var(--td-cx,50%) var(--td-cy,50%),var(--td-spot-glow),transparent 68%);
+  opacity:0;
+  transition:opacity .28s ease;
+  pointer-events:none;
+  z-index:1;
+}
+
+/* Text, metric & SVG transitions */
+.card h2,.card h3,.brand,.brand small,.recall-pill,.recall-pill b,.tile b,#t-about li,.arrow,.qitem .tok,.verdict .lvl{
+  transition:transform .22s var(--td-ease),letter-spacing .22s var(--td-ease),opacity .2s ease,text-shadow .2s ease;
+}
+.tile b,.recall-pill b,.verdict .lvl{
+  display:inline-block;
+  transform-origin:left center;
+}
+.tile b{display:block}
+#t-rules table tr:not(:first-child),#cmp tr:not(:first-child){
+  transition:box-shadow .18s var(--td-ease),transform .18s var(--td-ease);
+}
+#wday rect{
+  transition:transform .2s var(--td-ease),opacity .2s ease,filter .2s ease;
+  transform-box:fill-box;
+  transform-origin:bottom center;
+}
+#alphaChart circle{
+  transition:transform .2s var(--td-ease),filter .2s ease;
+  transform-box:fill-box;
+  transform-origin:center;
+}
+.toast{
+  transition:opacity .22s ease,transform .24s var(--td-ease);
+  transform:translateY(8px);
+}
+.toast.on{
+  transform:translateY(0);
+}
+kbd{
+  transition:transform .16s var(--td-ease),box-shadow .16s var(--td-ease);
+  display:inline-block;
+}
+
+/* Subtle ambient cursor-follower ring (keeps native cursor intact) */
+#td-cursor-glow{
+  position:fixed;
+  left:0;
+  top:0;
+  width:24px;
+  height:24px;
+  margin-left:-12px;
+  margin-top:-12px;
+  border-radius:50%;
+  border:1.5px solid var(--td-ring-color);
+  pointer-events:none;
+  z-index:9999;
+  opacity:0;
+  transform:translate3d(-100px,-100px,0) scale(1);
+  transition:opacity .2s ease,width .2s var(--td-ease),height .2s var(--td-ease),margin .2s var(--td-ease),border-color .2s ease,background-color .2s ease;
+}
+#td-cursor-glow.on{opacity:.75}
+#td-cursor-glow.act{
+  width:38px;
+  height:38px;
+  margin-left:-19px;
+  margin-top:-19px;
+  background:rgba(15,95,168,.06);
+  opacity:.9;
+}
+#td-cursor-glow.down{
+  width:20px;
+  height:20px;
+  margin-left:-10px;
+  margin-top:-10px;
+  opacity:1;
+}
+@media (prefers-color-scheme: dark){
+  #td-cursor-glow.act{background:rgba(90,167,240,.1)}
+}
+@media (hover: none), (pointer: coarse){
+  #td-cursor-glow{display:none!important}
+}
+
+/* Hover-only lifts (prevents sticky hover on touchscreens) */
+@media (hover: hover){
+  .btn:hover:not(:disabled){
+    transform:translate3d(var(--td-mag-x),calc(var(--td-mag-y) - 2px),0) scale(1.02);
+    box-shadow:var(--td-shadow-btn);
+  }
+  .btn:hover:not(:disabled)::before,.chip:hover:not(:disabled)::before{
+    opacity:1;
+  }
+  .chip:hover:not(:disabled){
+    transform:translate3d(var(--td-mag-x),calc(var(--td-mag-y) - 1.5px),0) scale(1.025);
+    box-shadow:var(--td-shadow-sm);
+  }
+  .card:hover,.tile:hover,.step:hover{
+    transform:translateY(-2px);
+    box-shadow:var(--td-shadow-lift);
+  }
+  .card:hover::before,.tile:hover::before,.step:hover::before,.verdict:hover::before{
+    opacity:1;
+  }
+  .brand:hover .cross{
+    transform:translateY(-1px) scale(1.08) rotate(90deg);
+  }
+  .brand:hover{
+    transform:translateX(1px);
+  }
+  .recall-pill:hover{
+    transform:translateY(-1px) scale(1.02);
+    box-shadow:var(--td-shadow-sm);
+  }
+  .recall-pill:hover b{
+    transform:scale(1.06);
+  }
+  nav button:hover{
+    transform:translate3d(var(--td-mag-x),calc(var(--td-mag-y) - 1px),0);
+  }
+  nav button:hover::after{
+    transform:scaleX(1);
+    opacity:.85;
+  }
+  .card:hover h2,.tile:hover b{
+    transform:translateX(2px);
+  }
+  .card h3:hover{
+    letter-spacing:.065em;
+    transform:translateX(2px);
+  }
+  .verdict:hover .lvl{
+    transform:scale(1.06);
+  }
+  #t-about li:hover{
+    transform:translateX(4px);
+  }
+  .flow:hover .arrow{
+    transform:translateX(2px);
+  }
+  #t-rules table tr:not(:first-child):hover,#cmp tr:not(:first-child):hover{
+    box-shadow:inset 3px 0 0 var(--accent);
+  }
+  #wday rect:hover{
+    transform:scaleY(1.05);
+    filter:brightness(1.06);
+  }
+  #alphaChart circle:hover{
+    transform:scale(1.6);
+    filter:drop-shadow(0 1px 4px rgba(16,24,40,.25));
+  }
+  .hint:hover kbd{
+    transform:translateY(-1px);
+    box-shadow:0 2px 4px rgba(16,24,40,.12);
+  }
+  .qitem:hover{
+    transform:translateX(3px);
+    box-shadow:inset 3px 0 0 var(--accent),var(--td-shadow-sm);
+  }
+  .qitem:hover .tok{
+    transform:translateX(2px);
+  }
+  .qitem.em:hover{
+    box-shadow:inset 3px 0 0 var(--l1),var(--td-shadow-sm);
+  }
+  .qitem:hover .badge,.badge:hover{
+    transform:scale(1.08);
+    box-shadow:var(--td-shadow-sm);
+  }
+  #result .kv > div:hover{
+    transform:translateY(-1px);
+    box-shadow:var(--td-shadow-sm);
+  }
+  #result .flag:hover{
+    transform:translateY(-1px) scale(1.03);
+  }
+}
+
+/* 9. Visible, subtle clinical medical-themed page background (gutters & margins) */
+body {
+  position: relative;
+  min-height: 100vh;
+  background-color: #e6eef7;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(15, 95, 168, 0.08) 0%, transparent 44%),
+    radial-gradient(circle at 88% 78%, rgba(179, 18, 27, 0.045) 0%, transparent 44%),
+    linear-gradient(145deg, #e6eef7 0%, #eef4fa 52%, #f4f8fc 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.58;
+  background-repeat: repeat;
+  background-size: 400px 260px;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22400%22%20height=%22260%22%20viewBox=%220%200%20400%20260%22%20fill=%22none%22%3E%3Cdefs%3E%3Cpattern%20id=%22mg%22%20width=%2240%22%20height=%2240%22%20patternUnits=%22userSpaceOnUse%22%3E%3Cpath%20d=%22M40%200H0V40%22%20stroke=%22%236d8fb5%22%20stroke-opacity=%220.16%22%20stroke-width=%220.75%22/%3E%3Ccircle%20cx=%220%22%20cy=%220%22%20r=%221.1%22%20fill=%22%236d8fb5%22%20fill-opacity=%220.16%22/%3E%3C/pattern%3E%3C/defs%3E%3Crect%20width=%22400%22%20height=%22260%22%20fill=%22url%28%23mg%29%22/%3E%3Cpath%20d=%22M0%2088H68L78%2078L88%2088H108L116%20100L128%2046L140%20116L150%2088H166L178%2073L190%2088H272L282%2079L292%2088H310L318%2098L328%2054L339%20112L348%2088H364L375%2074L386%2088H400%22%20stroke=%22%234b6b94%22%20stroke-opacity=%220.56%22%20stroke-width=%221.65%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22M0%20214H112L120%20207L128%20214H144L150%20222L160%20182L169%20232L177%20214H192L202%20203L212%20214H310L318%20208L326%20214H400%22%20stroke=%22%234b6b94%22%20stroke-opacity=%220.36%22%20stroke-width=%221.25%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22M42%2022h8v8h8v8h-8v8h-8v-8h-8v-8h8z%22%20stroke=%22%235b7fa8%22%20stroke-opacity=%220.46%22%20stroke-width=%221.35%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22M236%20136h10v10h10v10h-10v10h-10v-10h-10v-10h10z%22%20stroke=%22%235b7fa8%22%20stroke-opacity=%220.46%22%20stroke-width=%221.35%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22M352%2024h6v6h6v6h-6v6h-6v-6h-6v-6h6z%22%20stroke=%22%235b7fa8%22%20stroke-opacity=%220.46%22%20stroke-width=%221.25%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22M78%20148h6v6h6v6h-6v6h-6v-6h-6v-6h6z%22%20stroke=%22%235b7fa8%22%20stroke-opacity=%220.46%22%20stroke-width=%221.2%22%20stroke-linejoin=%22round%22/%3E%3Cg%20stroke=%22%235b7fa8%22%20stroke-opacity=%220.46%22%20stroke-width=%221.2%22%20stroke-linecap=%22round%22%3E%3Cpath%20d=%22M196%2030v12M190%2036h12%22/%3E%3Cpath%20d=%22M326%20154v10M321%20159h10%22/%3E%3C/g%3E%3Cpath%20d=%22M150%20144l7%207-7%207-7-7z%22%20stroke=%22%235b7fa8%22%20stroke-opacity=%220.35%22%20stroke-width=%221.1%22/%3E%3Ccircle%20cx=%22292%22%20cy=%2240%22%20r=%222.6%22%20stroke=%22%235b7fa8%22%20stroke-opacity=%220.37%22%20stroke-width=%221.1%22/%3E%3C/svg%3E");
+}
+
+/* Keep cards/content above pattern without breaking sticky header or fixed overlays */
+body > main {
+  position: relative;
+  z-index: 1;
+}
+header {
+  z-index: 5;
+}
+.toast {
+  z-index: 20;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #0c131c;
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(90, 167, 240, 0.1) 0%, transparent 44%),
+      radial-gradient(circle at 88% 78%, rgba(179, 18, 27, 0.06) 0%, transparent 44%),
+      linear-gradient(145deg, #0c131c 0%, #101824 52%, #152030 100%);
+    background-attachment: fixed;
+  }
+  body::before {
+    opacity: 0.45;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22400%22%20height=%22260%22%20viewBox=%220%200%20400%20260%22%20fill=%22none%22%3E%3Cdefs%3E%3Cpattern%20id=%22mg%22%20width=%2240%22%20height=%2240%22%20patternUnits=%22userSpaceOnUse%22%3E%3Cpath%20d=%22M40%200H0V40%22%20stroke=%22%23527aa6%22%20stroke-opacity=%220.14%22%20stroke-width=%220.75%22/%3E%3Ccircle%20cx=%220%22%20cy=%220%22%20r=%221.1%22%20fill=%22%23527aa6%22%20fill-opacity=%220.14%22/%3E%3C/pattern%3E%3C/defs%3E%3Crect%20width=%22400%22%20height=%22260%22%20fill=%22url%28%23mg%29%22/%3E%3Cpath%20d=%22M0%2088H68L78%2078L88%2088H108L116%20100L128%2046L140%20116L150%2088H166L178%2073L190%2088H272L282%2079L292%2088H310L318%2098L328%2054L339%20112L348%2088H364L375%2074L386%2088H400%22%20stroke=%22%235aa7f0%22%20stroke-opacity=%220.46%22%20stroke-width=%221.65%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22M0%20214H112L120%20207L128%20214H144L150%20222L160%20182L169%20232L177%20214H192L202%20203L212%20214H310L318%20208L326%20214H400%22%20stroke=%22%235aa7f0%22%20stroke-opacity=%220.3%22%20stroke-width=%221.25%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22M42%2022h8v8h8v8h-8v8h-8v-8h-8v-8h8z%22%20stroke=%22%236cb2f7%22%20stroke-opacity=%220.38%22%20stroke-width=%221.35%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22M236%20136h10v10h10v10h-10v10h-10v-10h-10v-10h10z%22%20stroke=%22%236cb2f7%22%20stroke-opacity=%220.38%22%20stroke-width=%221.35%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22M352%2024h6v6h6v6h-6v6h-6v-6h-6v-6h6z%22%20stroke=%22%236cb2f7%22%20stroke-opacity=%220.38%22%20stroke-width=%221.25%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22M78%20148h6v6h6v6h-6v6h-6v-6h-6v-6h6z%22%20stroke=%22%236cb2f7%22%20stroke-opacity=%220.38%22%20stroke-width=%221.2%22%20stroke-linejoin=%22round%22/%3E%3Cg%20stroke=%22%236cb2f7%22%20stroke-opacity=%220.38%22%20stroke-width=%221.2%22%20stroke-linecap=%22round%22%3E%3Cpath%20d=%22M196%2030v12M190%2036h12%22/%3E%3Cpath%20d=%22M326%20154v10M321%20159h10%22/%3E%3C/g%3E%3Cpath%20d=%22M150%20144l7%207-7%207-7-7z%22%20stroke=%22%236cb2f7%22%20stroke-opacity=%220.29%22%20stroke-width=%221.1%22/%3E%3Ccircle%20cx=%22292%22%20cy=%2240%22%20r=%222.6%22%20stroke=%22%236cb2f7%22%20stroke-opacity=%220.30%22%20stroke-width=%221.1%22/%3E%3C/svg%3E");
+  }
+}
+
+/* 10. Front UI Visual Polish — Dark-Navy Header & Clinical Dashboard Surfaces */
+header{
+  background:linear-gradient(180deg,#0f2338 0%,#0b1a2c 100%);
+  border-bottom:1px solid rgba(148,184,218,.2);
+  box-shadow:0 4px 18px rgba(7,18,30,.24);
+}
+.bar{
+  padding:12px 20px;
+  gap:18px;
+}
+.brand{
+  color:#f8fafc;
+  font-size:17px;
+  letter-spacing:-.01em;
+}
+.brand small{
+  color:#9fb6cc;
+  font-size:12px;
+}
+.cross{
+  width:26px;
+  height:26px;
+  border-radius:7px;
+  background:linear-gradient(135deg,#dc2626 0%,#b3121b 100%);
+  box-shadow:0 0 0 3px rgba(220,38,38,.2),0 2px 6px rgba(0,0,0,.3);
+}
+.cross:before{left:11px;top:5px;width:4px;height:16px;border-radius:1px}
+.cross:after{left:5px;top:11px;width:16px;height:4px;border-radius:1px}
+nav button{
+  color:#c2d4e6;
+  padding:8px 13px;
+  border:1px solid transparent;
+  border-radius:8px;
+  font-weight:600;
+}
+nav button:hover{
+  color:#ffffff;
+  background:rgba(255,255,255,.08);
+}
+nav button.on{
+  background:linear-gradient(180deg,rgba(28,116,178,.55) 0%,rgba(19,88,142,.55) 100%);
+  color:#ffffff;
+  border-color:rgba(125,196,250,.4);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 2px 8px rgba(0,0,0,.18);
+}
+.recall-pill{
+  background:rgba(22,101,52,.28);
+  border:1px solid rgba(52,211,153,.48);
+  color:#e2f8ec;
+  padding:6px 13px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+}
+.recall-pill b{
+  color:#4ade80;
+}
+
+/* Elevated solid clinical cards & tiles */
+main{
+  padding:20px;
+}
+.grid2{
+  gap:18px;
+}
+.card{
+  border-radius:14px;
+  padding:20px 22px;
+  border-color:#d4e0ec;
+  box-shadow:0 8px 24px rgba(15,35,58,.08),0 1px 3px rgba(15,35,58,.05);
+}
+.card h2{
+  font-size:16px;
+  letter-spacing:-.01em;
+  padding-bottom:10px;
+  margin-bottom:14px;
+  border-bottom:1px solid var(--line);
+}
+.card h3{
+  font-size:12px;
+  letter-spacing:.06em;
+  color:#48607a;
+}
+.tile{
+  border-radius:14px;
+  padding:16px 18px;
+  border-color:#d4e0ec;
+  box-shadow:0 6px 18px rgba(15,35,58,.07),0 1px 3px rgba(15,35,58,.04);
+}
+.tile.hero{
+  box-shadow:0 8px 22px rgba(47,143,70,.16);
+}
+
+/* Crisp inputs, chips & buttons */
+input,select,textarea{
+  background:#f7fafd;
+  border:1px solid #cbd7e6;
+  border-radius:8px;
+  padding:8px 11px;
+}
+input:focus,select:focus,textarea:focus{
+  background:#ffffff;
+}
+.chip{
+  background:#f5f9fd;
+  border-color:#cfe0ef;
+  padding:5px 11px;
+  font-weight:500;
+  box-shadow:0 1px 2px rgba(15,35,58,.05);
+}
+.chip:hover{
+  background:#ebf4fc;
+}
+.btn{
+  background:linear-gradient(135deg,#136fc0 0%,#0d508d 100%);
+  border-radius:9px;
+  box-shadow:0 3px 10px rgba(15,95,168,.28),inset 0 1px 0 rgba(255,255,255,.18);
+}
+.btn.ghost{
+  background:#ffffff;
+  color:var(--accent);
+  border:1px solid #8ab9e6;
+  box-shadow:0 1px 3px rgba(15,35,58,.06);
+}
+.btn.ghost:hover{
+  background:#f0f7fe;
+  border-color:var(--accent);
+}
+
+/* Upgraded verdict banners & assessment cards */
+.verdict{
+  border:0;
+  border-radius:14px;
+  padding:18px 20px;
+  color:#ffffff;
+  box-shadow:0 8px 22px rgba(15,35,58,.18);
+}
+.verdict .lvl{
+  background:rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.28);
+  border-radius:12px;
+  padding:8px 12px;
+  font-size:38px;
+  min-width:64px;
+  color:#ffffff;
+}
+.verdict .vtitle{color:#ffffff;font-size:21px}
+.verdict .vsub{color:rgba(255,255,255,.92)}
+.verdict .dept .hint{color:rgba(255,255,255,.82)}
+.verdict .dept b{color:#ffffff}
+.v1{background:linear-gradient(135deg,#cb212b 0%,#9e0f18 100%);box-shadow:0 8px 22px rgba(179,18,27,.3)}
+.v2{background:linear-gradient(135deg,#ea6324 0%,#c4400e 100%);box-shadow:0 8px 22px rgba(226,84,27,.28)}
+.v3{background:linear-gradient(135deg,#e3b109 0%,#be8b00 100%);box-shadow:0 8px 22px rgba(217,164,0,.28)}
+.v3 .lvl,.v3 .vtitle,.v3 .vsub,.v3 .dept .hint,.v3 .dept b{color:#1f242c}
+.v3 .lvl{background:rgba(255,255,255,.38);border-color:rgba(255,255,255,.5)}
+.v4{background:linear-gradient(135deg,#339c4d 0%,#237337 100%);box-shadow:0 8px 22px rgba(47,143,70,.28)}
+.v5{background:linear-gradient(135deg,#357bc9 0%,#235a99 100%);box-shadow:0 8px 22px rgba(47,111,181,.28)}
+.vA{background:linear-gradient(135deg,#7848ca 0%,#532c96 100%);box-shadow:0 8px 22px rgba(106,63,181,.28)}
+
+.override{
+  border:1px solid #f4c2c5;
+  border-left:4px solid var(--l1);
+  border-radius:10px;
+  padding:12px 14px;
+  background:#fff4f5;
+}
+.kv > div{
+  background:linear-gradient(180deg,#f9fcff 0%,#f0f6fc 100%);
+  border:1px solid #d7e3ef;
+  border-radius:10px;
+  padding:10px 12px;
+}
+.kv b{
+  font-size:18px;
+  font-variant-numeric:tabular-nums;
+}
+.track{
+  height:10px;
+  border-radius:999px;
+}
+.fill{
+  border-radius:999px;
+}
+
+/* Dark mode adjustments for upgraded surfaces */
+@media (prefers-color-scheme: dark){
+  .card,.tile{
+    border-color:#2a3748;
+    box-shadow:0 8px 24px rgba(0,0,0,.35);
+  }
+  .card h3{color:#9ab0c7}
+  input,select,textarea{
+    background:#121922;
+    border-color:#2f3d50;
+  }
+  input:focus,select:focus,textarea:focus{
+    background:#161f2b;
+  }
+  .chip{
+    background:#1c2633;
+    border-color:#304055;
+  }
+  .chip:hover{
+    background:#213248;
+  }
+  .btn.ghost{
+    background:#171e28;
+    border-color:#4b89c8;
+  }
+  .btn.ghost:hover{
+    background:#1c2b3f;
+  }
+  .override{
+    background:#311619;
+    border-color:#69242b;
+  }
+  .kv > div{
+    background:linear-gradient(180deg,#1a2330 0%,#141c27 100%);
+    border-color:#2c3a4c;
+  }
+}
+
+/* 11. Intake Form inline medical SVG icons */
+.ico{
+  width:14px;
+  height:14px;
+  flex:0 0 auto;
+  display:inline-block;
+  vertical-align:-2px;
+  stroke:currentColor;
+  fill:none;
+  stroke-width:1.9;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  transition:transform .2s var(--td-ease),color .2s ease,opacity .2s ease;
+}
+.ico-lg{width:19px;height:19px;color:var(--accent)}
+.ico-btn{width:16px;height:16px;stroke-width:2.1}
+.ico-bp{color:#c0392b}
+.ico-pulse{color:#d6334c}
+.ico-temp{color:#d97706}
+.ico-spo2{color:#0284c7}
+.ico-med{color:#0f5fa8}
+.ico-cond{color:#6a3fb5}
+.ico-care{color:#2f8f46}
+#t-desk .card h2.ico-row,
+#t-desk label,
+#t-desk .hint.ico-row,
+#t-desk .btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+#t-desk .card h2.ico-row{display:flex;gap:8px}
+#t-desk label{display:flex;gap:5px}
+#t-desk .hint.ico-row{display:flex;gap:5px}
+#t-desk .row > div:focus-within label .ico{
+  transform:scale(1.14);
+  color:var(--accent);
+}
+#t-desk .row > div:focus-within label .ico-bp,
+#t-desk .row > div:focus-within label .ico-pulse{color:var(--l1)}
+#t-desk .row > div:focus-within label .ico-temp{color:var(--l2)}
+#t-desk .row > div:focus-within label .ico-spo2{color:#0284c7}
+#t-desk .btn:hover:not(:disabled) .ico{
+  transform:scale(1.1) translateY(-0.5px);
+}
+#samples .chip{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+#samples .chip .ico-chip{
+  width:13px;
+  height:13px;
+  flex:0 0 auto;
+  stroke-width:2;
+}
+#samples .chip:hover .ico-chip{
+  transform:scale(1.16);
+}
+@media (prefers-color-scheme: dark){
+  .ico-bp{color:#f87171}
+  .ico-pulse{color:#fb7185}
+  .ico-temp{color:#fbbf24}
+  .ico-spo2{color:#38bdf8}
+  .ico-med{color:#60a5fa}
+  .ico-cond{color:#c084fc}
+  .ico-care{color:#4ade80}
+}
+
+/* Accessibility: respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+  #td-cursor-glow{display:none!important}
+}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand"><div class="cross"></div>OPD Triage Assistant <small>Chandrapuri District Hospital · synthetic demo</small></div>
+  <nav id="nav">
+    <button data-t="desk" class="on">Triage desk</button>
+    <button data-t="queue">Live queue</button>
+    <button data-t="rules">Safety rules</button>
+    <button data-t="perf">Performance</button>
+    <button data-t="wait">Wait time</button>
+    <button data-t="about">Responsibility</button>
+  </nav>
+  <div class="recall-pill" title="Share of true emergencies (level 1-2) we sent to level 1-2 or to the nurse (out-of-fold, 21,455 labelled visits)">
+    Emergency recall <b id="pillRecall">–</b></div>
+</div></header>
+
+<main>
+<!-- ============================== TRIAGE DESK ============================== -->
+<section class="tab on" id="t-desk">
+  <div class="grid2">
+    <div class="card">
+      <h2 class="ico-row"><svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11v6M9 14h6"/></svg>Intake form</h2>
+      <div class="hint ico-row" style="margin-bottom:8px"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/><path d="M19 16l.8 2 .2.2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z"/></svg>Try a demo case:</div>
+      <div class="chips" id="samples" style="margin-bottom:14px"></div>
+      <form id="f" autocomplete="off">
+        <div class="row r4">
+          <div><label><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 14.5-4 16 0"/></svg>Age (yrs)</label><input name="age_years" type="number" min="0" max="120" required></div>
+          <div><label><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Months (&lt;2y)</label><input name="age_months" type="number" min="0" max="23"></div>
+          <div><label><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 19c1-3.2 11-3.2 12 0"/><path d="M16 6.5a2.8 2.8 0 0 1 0 5.4M18 14.5c1.8.6 2.7 2 3 4.5"/></svg>Sex</label><select name="sex"><option>M</option><option>F</option><option>Other</option></select></div>
+          <div><label><svg class="ico ico-care" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5 5 0 0 0 12 6a5 5 0 0 0-10 2.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg>Pregnant</label><select name="pregnant"><option value=""></option><option>Y</option><option>N</option><option>unknown</option></select></div>
+        </div>
+        <div class="row"><div><label><svg class="ico ico-med" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h9v12"/><path d="M14 9h4l3 4v4h-3"/><circle cx="7.5" cy="17.5" r="2.2"/><circle cx="17.5" cy="17.5" r="2.2"/><path d="M8.5 8.5v4M6.5 10.5h4"/></svg>Arrival</label><select name="arrival_mode"><option>walk-in</option><option>brought by family</option><option>ambulance-referred</option></select></div></div>
+        <div class="row r3">
+          <div><label><svg class="ico ico-bp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14l4-4"/><path d="M3.5 17a9 9 0 1 1 17 0"/></svg>BP systolic</label><input name="bp_systolic" type="number"></div>
+          <div><label><svg class="ico ico-bp" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4l2-5 4 10 3-7 2 2h5"/></svg>BP diastolic</label><input name="bp_diastolic" type="number"></div>
+          <div><label><svg class="ico ico-pulse" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12.6L12 20l-7.5-7.4A5 5 0 0 1 12 6a5 5 0 0 1 7.5 6.6Z"/><path d="M7 12h2l1.5-2.5 2 5L14 11l1 1h2"/></svg>Pulse /min</label><input name="pulse_bpm" type="number"></div>
+        </div>
+        <div class="row r2">
+          <div><label><svg class="ico ico-temp" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 14.76V4a2 2 0 1 0-4 0v10.76a4 4 0 1 0 4 0Z"/><path d="M12 10v6"/></svg>Temperature (°C)</label><input name="temp_c" type="number" step="0.1"></div>
+          <div><label><svg class="ico ico-spo2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.7l5.6 5.6a8 8 0 1 1-11.2 0Z"/><path d="M9.5 15a2.5 2.5 0 0 0 4.5 1.5"/></svg>SpO₂ %</label><input name="spo2_pct" type="number"></div>
+        </div>
+        <div class="row">
+  <div>
+    <label><svg class="ico ico-med" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8 9h8M8 13h5"/></svg>Chief complaint (any language, as the patient says it)</label>
+    <textarea name="chief_complaint" id="chief_complaint"
+      placeholder="e.g. 3 din se bukhar hai, badan dard"></textarea>
+
+    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+      <button class="btn sm" type="button" id="startRecording">
+        🎙 Start Recording
+      </button>
+
+      <button class="btn sm ghost" type="button"
+        id="stopRecording" disabled>
+        Stop Recording
+      </button>
+
+      <span class="hint" id="voiceStatus">
+        Or type the complaint manually.
+      </span>
+    </div>
+  </div>
+</div>
+        <div class="row r2">
+          <div><label><svg class="ico ico-cond" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3.5V11c0 5-3.4 9.5-8 11-4.6-1.5-8-6-8-11V5.5L12 2Z"/><path d="M9 12h6M12 9v6"/></svg>Known conditions</label><input name="known_conditions" placeholder="sugar; BP"></div>
+          <div><label><svg class="ico ico-med" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 20.5a4.95 4.95 0 0 1-7-7l10-10a4.95 4.95 0 0 1 7 7Z"/><path d="M8.5 8.5l7 7"/></svg>Current medicines</label><input name="current_medications" placeholder="metformin 500"></div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="btn" type="submit"><svg class="ico ico-btn" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v4a5 5 0 0 0 10 0V3"/><path d="M3 3h2M15 3h2"/><path d="M10 12v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/></svg>Assess</button>
+          <button class="btn ghost" type="button" id="clear"><svg class="ico ico-btn" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 20c1.4-3.8 12.6-3.8 14 0"/><path d="M19 8v6M16 11h6"/></svg>New patient</button>
+          <span class="hint" style="margin-left:auto"><kbd>Ctrl</kbd>+<kbd>Enter</kbd> to assess</span>
+        </div>
+      </form>
+    </div>
+    <div class="card" id="result"><div class="empty">Fill the form or pick a demo case.<br>The assessment appears here in well under a second.</div></div>
+  </div>
+</section>
+
+<!-- ============================== QUEUE ============================== -->
+<section class="tab" id="t-queue">
+  <div class="card">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <h2 style="margin:0">Same patients, two queues</h2>
+      <span class="hint" id="qdate"></span>
+      <button class="btn sm" id="qload" style="margin-left:auto">Load another slice of the morning</button>
+    </div>
+    <p class="hint">Unseen test-day arrivals. Left: today's first-come-first-served token order. Right: the order the assistant recommends (Level 1 → 5, ABSTAIN goes to the nurse at once). Patients the assistant flags as emergencies are highlighted.</p>
+    <div class="qwrap">
+      <div><h3>First-come-first-served (today)</h3><div id="qf"></div></div>
+      <div><h3>Triage-prioritised (assistant)</h3><div id="qp"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== RULES ============================== -->
+<section class="tab" id="t-rules">
+  <div class="card">
+    <h2>How a decision is made</h2>
+    <div class="flow">
+      <div class="step"><b>1 · Clean vitals</b>Repair or reject impossible values (°F in °C box, 0/0 BP, SpO₂ 999, repeated digits).</div><div class="arrow">→</div>
+      <div class="step"><b>2 · ML model</b>Multilingual char + word n-grams, vitals, history → P(level 1–5), department, red flags.</div><div class="arrow">→</div>
+      <div class="step"><b>3 · Cost-aware choice</b>Pick the level with the lowest expected cost: missed emergency = 20, under = 2/level, over = 1/level.</div><div class="arrow">→</div>
+      <div class="step r"><b>4 · Hard rule override</b>Critical vitals and never-miss phrases set a minimum urgency. The model can't lower it.</div><div class="arrow">→</div>
+      <div class="step"><b>5 · Abstain</b>Unusable form or unsure but possibly an emergency → "Cannot assess, send to nurse now".</div><div class="arrow">→</div>
+      <div class="step"><b>6 · Nurse decides</b>Accept or override. Every override is logged for audit.</div>
+    </div>
+  </div>
+  <div class="cols3 mt">
+    <div class="card"><h2>Hard-coded vital-sign escalation rules</h2><p class="hint">Run on the recorded vitals after the plausibility check. Final level = min(model, rules).</p><table id="rtab"></table></div>
+    <div>
+      <div class="card"><h2>Hard-coded text escalation rules</h2><p class="hint">Never-miss phrases (multilingual). A rule is switched on only if, on the training data, an emergency is likely enough when it fires that escalating costs less than missing.</p><table id="ttab"></table></div>
+      <div class="card mt"><h2>Vital plausibility checks</h2>
+        <table>
+          <tr><th>Recorded</th><th>Interpretation</th></tr>
+          <tr><td>Temp 86–113</td><td>°F typed in the °C box → converted</td></tr>
+          <tr><td>Temp 300–450 / 3.0–4.5</td><td>Misplaced decimal (391 → 39.1, 3.7 → 37)</td></tr>
+          <tr><td>BP 0/0</td><td>Not measured</td></tr>
+          <tr><td>Systolic &lt; diastolic</td><td>Boxes swapped → swapped back</td></tr>
+          <tr><td>Pulse 251–2500</td><td>Repeated digit (922 → 92)</td></tr>
+          <tr><td>SpO₂ 990 / 999</td><td>Typo for 99</td></tr>
+          <tr><td>Anything else impossible</td><td>Ignored and shown to the nurse to re-measure</td></tr>
+        </table></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== PERFORMANCE ============================== -->
+<section class="tab" id="t-perf">
+  <div class="tiles" id="tiles"></div>
+  <div class="card"><h2>Why plain accuracy is the wrong target</h2><p class="hint">All rows are scored by the official <code>evaluate.py</code> on 21,455 labelled visits. Our rows use 5-fold out-of-fold predictions: no visit is scored by a model that saw it in training.</p><table id="cmp"></table></div>
+  <div class="cols3 mt">
+    <div class="card"><h2>Tuning the safety factor α</h2><p class="hint">α inflates the emergency probability before the cost-aware choice. Picked by the primary score, not accuracy.</p><div id="alphaChart"></div></div>
+    <div class="card"><h2>Confusion matrix (true × predicted)</h2><p class="hint">Cells above the diagonal (right of it) are under-triage. The emergency rows are what matter.</p><table id="conf"></table></div>
+  </div>
+  <div class="cols3 mt">
+    <div class="card"><h2>Where the remaining cost comes from</h2><div id="costb"></div></div>
+    <div class="card"><h2>Honest time-split check</h2><p class="hint">Trained on 3–22 Aug, tested on the unseen week 23–29 Aug, with the same settings.</p><div id="tsplit"></div></div>
+  </div>
+</section>
+
+<!-- ============================== WAIT ============================== -->
+<section class="tab" id="t-wait">
+  <div class="tiles" id="wtiles"></div>
+  <div class="cols3">
+    <div class="card"><h2>Mean wait to see a doctor, by true level</h2><p class="hint">Discrete-event replay of every training day: 2 doctors from 08:00, consult times from the arrival log. Priority queue uses our out-of-fold triage, with ageing (+1 priority per 60 min waited) so no one waits forever.</p><div id="wlevel"></div></div>
+    <div class="card"><h2>True emergencies, day by day</h2><div class="legend"><span><i style="background:#9aa7b7"></i>FCFS</span><span><i style="background:var(--l4)"></i>With triage</span></div><div id="wday"></div></div>
+  </div>
+</section>
+
+<!-- ============================== ABOUT ============================== -->
+<section class="tab" id="t-about">
+  <div class="cols3">
+    <div class="card"><h2>Clinician-assisting, not clinician-replacing</h2>
+      <ul>
+        <li>The assistant <b>recommends</b>. The nurse decides: every result has <b>Accept</b> and <b>Override</b>, and overrides are written to an audit log (<code>reports/audit_log.csv</code>).</li>
+        <li><b>Hard rules beat the model.</b> Critical vitals and never-miss phrases always escalate, whatever the model thinks.</li>
+        <li><b>It can say "I can't tell".</b> Unusable forms, and unsure cases that may be emergencies, go straight to the nurse.</li>
+        <li><b>Built to fail safe.</b> Missing a true emergency is weighted 20× an over-triage. When unsure it escalates; it doesn't reassure.</li>
+        <li><b>Explainable.</b> The rules that fired, the phrases that raised a red flag, the probabilities and the expected cost of each option are all shown.</li>
+        <li><b>Fast.</b> One patient takes a few milliseconds on a laptop CPU. No internet and no GPU needed, so it can run on a district hospital PC.</li>
+      </ul></div>
+    <div class="card"><h2>Assumptions and limits</h2>
+      <ul>
+        <li>Only the intake form is used: no labs, ECG or imaging. No respiratory rate is recorded, so breathing problems come from the text and SpO₂.</li>
+        <li>All data is <b>synthetic</b> (TalentAP Mega Hackathon 2026). The rubric is simplified and <b>not for clinical use</b>.</li>
+        <li>Patients under- and over-report. The model learns phrases like "thoda sa" and "emergency!", but vitals rules are the safety net.</li>
+        <li>Languages seen in training: English, Hinglish, Hindi (Devanagari and Latin), plus some Bengali, Telugu, Tamil and Marathi in Latin script. Other languages are likely to fall back to the vitals or to ABSTAIN.</li>
+        <li>A real deployment would need prospective validation, a clinical governance sign-off, monitoring for drift (e.g. the monsoon fever season) and a regular review of overrides.</li>
+      </ul></div>
+  </div>
+</section>
+<div class="disclaimer">Synthetic data · simplified ESI-style rubric · not a medical device · for hackathon demonstration only</div>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LC={1:"var(--l1)",2:"var(--l2)",3:"var(--l3)",4:"var(--l4)",5:"var(--l5)",ABSTAIN:"var(--ab)"};
+const pretty=c=>c.replace(/^RF_/,"").replace(/_/g," ").toLowerCase().replace(/^\w/,m=>m.toUpperCase());
+const badge=l=>`<span class="badge b${l==="ABSTAIN"?"A":l}">${l==="ABSTAIN"?"ABS":"L"+l}</span>`;
+let META=null, LAST=null;
+
+$$("#nav button").forEach(b=>b.onclick=()=>{
+  $$("#nav button").forEach(x=>x.classList.toggle("on",x===b));
+  $$(".tab").forEach(t=>t.classList.toggle("on",t.id==="t-"+b.dataset.t));
+  try{localStorage.setItem("tab",b.dataset.t)}catch(e){}
+  if(b.dataset.t==="queue" && !$("#qf").innerHTML) loadQueue();
+});
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1800)}
+
+// ------------------------------------------------------------------ desk
+function fillForm(c){
+  const f=$("#f"); f.reset();
+  for(const [k,v] of Object.entries(c)){ if(f.elements[k]) f.elements[k].value=v??""; }
+}
+$("#f").onsubmit=async e=>{e.preventDefault(); assess();};
+document.addEventListener("keydown",e=>{if(e.ctrlKey&&e.key==="Enter"){e.preventDefault();assess();}});
+$("#clear").onclick=()=>{$("#f").reset();$("#result").innerHTML='<div class="empty">Ready for the next patient.</div>';$("#f").elements.age_years.focus()};
+
+async function assess(){
+  const body=Object.fromEntries(new FormData($("#f")).entries());
+  const t0=performance.now();
+  const r=await fetch("/api/triage",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(r=>r.json());
+  r._rt=Math.round(performance.now()-t0); r._complaint=body.chief_complaint; LAST=r; render(r);
+}
+
+function render(r){
+  const L=r.triage_level, cls=L==="ABSTAIN"?"vA":"v"+L;
+  let h=`<div class="verdict ${cls}">
+    <div class="lvl">${L==="ABSTAIN"?"?":L}</div>
+    <div><div class="vtitle">${L==="ABSTAIN"?"CANNOT ASSESS - SEND TO NURSE NOW":"Level "+L+" · "+esc(r.level_name)}</div>
+      <div class="vsub">Target time to doctor: <b>${esc(r.target_time)}</b> · confidence ${Math.round((r.confidence||0)*100)}%</div></div>
+    <div class="dept"><span class="hint">Send to</span><b>${esc(r.department||"Triage nurse")}</b></div></div>`;
+  if(r.overridden || (r.vital_rules||[]).some(x=>x.level<=2) || (r.text_rules||[]).length){
+    const rs=[...(r.vital_rules||[]).filter(x=>x.level<=3),...(r.text_rules||[])];
+    if(rs.length) h+=`<div class="override"><b>${r.overridden?`⚠ ESCALATION RULE OVERRIDE: the model alone said Level ${r.model_level}, the rules require Level ${r.rule_level}`:"Escalation rules fired"}</b>
+      <ul style="margin:6px 0 0;padding-left:18px">${rs.map(x=>`<li>${badge(x.level)} <code>${esc(x.id)}</code> ${esc(x.rule)}${x.matched?` <span class="ev">(matched: "${esc(x.matched.join('", "'))}")</span>`:""}</li>`).join("")}</ul></div>`;
+  }
+  (r.reasons||[]).filter(x=>!x.startsWith("Escalation rule raised")).forEach(x=>h+=`<div class="note" style="margin-top:10px">${esc(x)}</div>`);
+  h+=`<h3>Red-flag symptoms detected</h3>`;
+  if(r.red_flags&&r.red_flags.length){
+    h+=`<div class="chips">${r.red_flags.map(f=>{const ev=(r.evidence||{})[f];return `<span class="flag">${esc(pretty(f))}${ev?` <span class="ev">"${esc(ev.slice(0,3).join('", "'))}"</span>`:""}</span>`}).join("")}</div>`;
+  } else h+=`<div class="hint">None detected.</div>`;
+  const v=r.vitals||{};
+  h+=`<h3>Vitals as interpreted</h3><div class="kv">
+    <div><span>BP</span><b>${v.sbp!=null?v.sbp+"/"+(v.dbp??"?"):"-"}</b></div>
+    <div><span>Pulse</span><b>${v.hr??"-"}</b></div>
+    <div><span>Temp °C</span><b>${v.temp??"-"}</b></div>
+    <div><span>SpO₂</span><b>${v.spo2!=null?v.spo2+"%":"-"}</b></div>
+    <div><span>Age</span><b>${r.age_years<2?Math.round(r.age_years*12)+" mo":r.age_years+" y"}</b></div></div>`;
+  (v.notes||[]).forEach(n=>h+=`<div class="note">🛈 ${esc(n)}</div>`);
+  if(r.p_level){
+    h+=`<div class="cols3"><div><h3>Model: probability of true level</h3><div class="bars">`;
+    for(const k of ["1","2","3","4","5"]) h+=bar("Level "+k,r.p_level[k],LC[k]);
+    h+=bar("Emergency",r.p_emergency,"var(--l1)")+`</div></div><div><h3>Expected cost of each option</h3><div class="bars">`;
+    const ec=r.expected_cost, mx=Math.max(...Object.values(ec),0.01);
+    for(const [k,c] of Object.entries(ec)) h+=`<div class="b"><span>${k==="ABSTAIN"?"Abstain":k}</span><div class="track"><div class="fill" style="width:${c/mx*100}%;background:${k==="ABSTAIN"?"var(--ab)":LC[k.slice(1)]}"></div></div><span class="num">${c.toFixed(2)}</span></div>`;
+    h+=`</div><div class="hint">Lowest cost wins (missed emergency = 20). Then the rules can only make it more urgent.</div></div></div>`;
+  }
+  if(r.top_departments && L!=="ABSTAIN" && L>=3) h+=`<div class="hint" style="margin-top:6px">Department model (for non-emergency routing): ${r.top_departments.map(d=>esc(d[0])+" "+Math.round(d[1]*100)+"%").join(" · ")}</div>`;
+  h+=`<h3>Nurse decision</h3><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+    <button class="btn sm" id="acc">✓ Accept</button>
+    <select id="ovl" style="width:auto"><option value="">Override to…</option>${[1,2,3,4,5].map(k=>`<option>${k}</option>`).join("")}</select>
+    <input id="ovr" placeholder="reason (optional)" style="flex:1;min-width:140px">
+    <button class="btn sm ghost" id="ovb">Save override</button></div>
+    <div class="hint" style="margin-top:10px">Engine ${r.latency_ms??"?"} ms · round-trip ${r._rt} ms</div>`;
+  $("#result").innerHTML=h;
+  $("#acc").onclick=()=>fb("accept",L);
+  $("#ovb").onclick=()=>{const n=$("#ovl").value;if(!n)return toast("Pick a level first");fb("override",n,$("#ovr").value)};
+}
+function bar(lbl,p,col){return `<div class="b"><span>${lbl}</span><div class="track"><div class="fill" style="width:${Math.max(p*100,1)}%;background:${col}"></div></div><span class="num">${(p*100).toFixed(1)}%</span></div>`}
+async function fb(action,lvl,reason=""){
+  await fetch("/api/feedback",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({action,ai_level:LAST.triage_level,nurse_level:lvl,reason,complaint:LAST._complaint})});
+  toast(action==="accept"?"Accepted, logged":"Override logged for audit");
+}
+
+// ------------------------------------------------------------------ queue
+$("#qload").onclick=loadQueue;
+async function loadQueue(){
+  const q=await fetch("/api/queue?n=30").then(r=>r.json());
+  $("#qdate").textContent=q.date?`Test day ${q.date} · ${q.patients.length} consecutive arrivals`:"Test data not found";
+  const item=p=>`<div class="qitem ${(p.level==="ABSTAIN"||p.level<=2)?"em":""}"><span class="tok">#${p.token}</span>${badge(p.level)}
+    <span class="c" title="${esc(p.complaint)}">${esc(p.age)}${esc(p.sex)} · ${esc(p.complaint||"(blank)")}${p.red_flags.length?` <b style="color:var(--l1)">· ${esc(p.red_flags.map(pretty).join(", "))}</b>`:""}</span></div>`;
+  $("#qf").innerHTML=q.patients.map(item).join("");
+  const rank=l=>l==="ABSTAIN"?1.5:l;
+  $("#qp").innerHTML=[...q.patients].sort((a,b)=>rank(a.level)-rank(b.level)||a.token-b.token).map(item).join("");
+}
+
+// ------------------------------------------------------------------ meta / perf
+function svgLine(grid){
+  const W=440,H=240,P=40; const xs=[...new Set(grid.map(g=>g.alpha))].sort((a,b)=>a-b);
+  const best=xs.map(a=>grid.filter(g=>g.alpha===a).reduce((m,g)=>g.primary>m.primary?g:m));
+  const X=a=>P+(xs.indexOf(a))/(xs.length-1)*(W-2*P);
+  const ymin=Math.min(...best.map(b=>Math.min(b.primary,b.recall)))-0.02, ymax=1;
+  const Y=v=>H-P+(-(v-ymin)/(ymax-ymin))*(H-2*P);
+  const path=k=>best.map((b,i)=>(i?"L":"M")+X(b.alpha).toFixed(1)+","+Y(b[k]).toFixed(1)).join("");
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%">`;
+  for(let t=0;t<=4;t++){const v=ymin+(ymax-ymin)*t/4;s+=`<line x1="${P}" x2="${W-P}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${P-4}" y="${Y(v)+4}" text-anchor="end">${v.toFixed(2)}</text>`}
+  xs.forEach(a=>s+=`<text x="${X(a)}" y="${H-P+16}" text-anchor="middle">${a}</text>`);
+  s+=`<text x="${W/2}" y="${H-4}" text-anchor="middle">safety factor α</text>`;
+  s+=`<path d="${path("recall")}" fill="none" stroke="var(--l4)" stroke-width="2.5"/><path d="${path("primary")}" fill="none" stroke="var(--accent)" stroke-width="2.5"/>`;
+  best.forEach(b=>{s+=`<circle cx="${X(b.alpha)}" cy="${Y(b.primary)}" r="3.5" fill="var(--accent)"><title>α=${b.alpha} primary ${b.primary.toFixed(4)}</title></circle><circle cx="${X(b.alpha)}" cy="${Y(b.recall)}" r="3.5" fill="var(--l4)"><title>α=${b.alpha} recall ${b.recall.toFixed(4)}</title></circle>`});
+  const sel=META.metrics.settings.alpha; s+=`<line x1="${X(sel)}" x2="${X(sel)}" y1="${P-10}" y2="${H-P}" stroke="var(--l2)" stroke-dasharray="4 3"/><text x="${X(sel)+4}" y="${P-2}" style="fill:var(--l2)">chosen</text>`;
+  return s+`</svg><div class="legend"><span><i style="background:var(--accent)"></i>Primary score</span><span><i style="background:var(--l4)"></i>Emergency recall</span></div>`;
+}
+function hbars(rows,max,fmt){return `<div class="bars">${rows.map(r=>`<div class="b" style="grid-template-columns:110px 1fr 60px"><span>${r[0]}</span><div class="track"><div class="fill" style="width:${max?r[1]/max*100:0}%;background:${r[2]}"></div></div><span class="num">${fmt(r[1])}</span></div>`).join("")}</div>`}
+
+async function loadMeta(){
+  META=await fetch("/api/meta").then(r=>r.json());
+  $("#samples").innerHTML=META.samples.map((s,i)=>`<button class="chip" data-i="${i}" title="${esc(s.why)}">${esc(s.title)}</button>`).join("");
+  $$("#samples .chip").forEach(c=>c.onclick=()=>{fillForm(META.samples[c.dataset.i]);assess();});
+  const rmax=META.rule_max_level??4;
+  $("#rtab").innerHTML=`<tr><th>Level</th><th>ID</th><th>Rule</th><th>Role</th></tr>`+META.rules.map(r=>`<tr><td>${badge(r.level)}</td><td><code>${r.id}</code></td><td>${esc(r.rule)}</td><td>${r.level<=rmax?'<b style="color:var(--l1)">OVERRIDE</b>':'<span class="hint">model feature*</span>'}</td></tr>`).join("")+
+    `<tr><td colspan="4" class="hint">* Amber rules were tested as hard overrides; tuning on the official score showed they only add over-triage, so they inform the model instead.</td></tr>`;
+  const ts=(META.metrics||{}).hard_text_rules||{};
+  $("#ttab").innerHTML=`<tr><th>ID</th><th>Rule</th><th class="num">Fires</th><th class="num">P(emerg)</th><th>Status</th></tr>`+META.text_rules.map(r=>{const s=ts[r.id]||{};
+    return `<tr><td><code>${r.id}</code></td><td>${esc(r.rule)}</td><td class="num">${s.fires??"-"}</td><td class="num">${s.p_emergency_when_fired!=null?(s.p_emergency_when_fired*100).toFixed(0)+"%":"-"}</td><td>${r.active?'<b style="color:var(--l4)">ON</b>':'<span class="hint">off (model handles)</span>'}</td></tr>`}).join("");
+  const M=META.metrics; if(!M) return;
+  const o=M.oof;
+  $("#pillRecall").textContent=(o.emergency_recall*100).toFixed(1)+"%";
+  $("#tiles").innerHTML=`
+    <div class="tile hero"><span>EMERGENCY RECALL (sensitivity)</span><b>${(o.emergency_recall*100).toFixed(1)}%</b><small>${o.n_true_emergencies-o.n_missed_emergencies} of ${o.n_true_emergencies} true emergencies caught · ${o.n_missed_emergencies} missed</small></div>
+    <div class="tile"><span>PRIMARY SCORE (official)</span><b>${o.primary_score.toFixed(3)}</b><small>baseline ${M.baseline.primary_score.toFixed(3)} · range −0.6 to 1</small></div>
+    <div class="tile"><span>SAFETY SCORE</span><b>${o.normalised_safety_score.toFixed(3)}</b><small>cost ${o.team_cost.toFixed(0)} vs reference ${o.reference_cost_all_level4.toFixed(0)}</small></div>
+    <div class="tile"><span>DEPARTMENT ACCURACY</span><b>${(o.department_accuracy*100).toFixed(1)}%</b><small>red-flag F1 ${o.red_flag_micro_f1.toFixed(3)}</small></div>
+    <div class="tile"><span>ABSTENTIONS</span><b>${o.n_abstain}</b><small>${o.n_abstain_on_unassessable} truly unassessable (of ${o.n_unassessable_in_truth})</small></div>`;
+  const rows=[["Baseline (pack rules, no ML)",M.baseline],["Plain-accuracy ML (argmax, no rules, no abstain)",M.plain_accuracy_model],["Our model without the rule layer",M.no_rule_layer],["OURS: cost-aware ML + rule layer + abstain",M.oof]];
+  $("#cmp").innerHTML=`<tr><th>System</th><th class="num">Emergency recall</th><th class="num">Missed</th><th class="num">Primary</th><th class="num">Safety</th><th class="num">Exact-level acc.</th><th class="num">Dept acc.</th><th class="num">RF F1</th></tr>`+
+    rows.map(([n,r],i)=>`<tr class="${i===3?"ours":""}"><td>${n}</td><td class="num">${(r.emergency_recall*100).toFixed(1)}%</td><td class="num">${r.n_missed_emergencies}</td><td class="num">${r.primary_score.toFixed(4)}</td><td class="num">${r.normalised_safety_score.toFixed(3)}</td><td class="num">${(r.exact_level_accuracy_non_abstained*100).toFixed(1)}%</td><td class="num">${(r.department_accuracy*100).toFixed(1)}%</td><td class="num">${r.red_flag_micro_f1.toFixed(3)}</td></tr>`).join("");
+  $("#alphaChart").innerHTML=svgLine(M.tuning_grid.filter(g=>g.rule_max_level==null||g.rule_max_level===M.settings.rule_max_level));
+  const cf=o.confusion_true_by_pred, cols=["1","2","3","4","5","ABSTAIN"];
+  let maxc=0; for(const t in cf) for(const c of cols) maxc=Math.max(maxc,cf[t][c]||0);
+  $("#conf").innerHTML=`<tr><th>true ↓ / pred →</th>${cols.map(c=>`<th class="num">${c==="ABSTAIN"?"ABS":c}</th>`).join("")}</tr>`+
+    Object.keys(cf).map(t=>`<tr><th>${badge(+t)}</th>${cols.map(c=>{const v=cf[t][c]||0;const under=c!=="ABSTAIN"&&+c>+t; const miss=+t<=2&&c!=="ABSTAIN"&&+c>=3;
+      const a=v?0.12+0.6*Math.sqrt(v/maxc):0;
+      return `<td class="num" style="background:${miss&&v?"var(--l1s)":`rgba(15,95,168,${a.toFixed(2)})`};${miss&&v?"color:var(--l1);font-weight:800":""}">${v||""}</td>`}).join("")}</tr>`).join("");
+  const cb=o.cost_breakdown, mx=Math.max(...Object.values(cb));
+  $("#costb").innerHTML=hbars([["Missed emerg.",cb.missed_emergencies,"var(--l1)"],["Under-triage",cb.under_triage_non_emergency,"var(--l2)"],["Over-triage",cb.over_triage,"var(--l3)"],["Abstain",cb.abstain,"var(--ab)"]],mx,v=>v.toFixed(0))+
+    `<p class="hint">We deliberately accept over-triage (cheap) to avoid missed emergencies (20× expensive).</p>`;
+  const t=M.time_split;
+  $("#tsplit").innerHTML=`<div class="kv"><div><span>Emergency recall</span><b>${(t.emergency_recall*100).toFixed(1)}%</b></div><div><span>Primary score</span><b>${t.primary_score.toFixed(3)}</b></div><div><span>Missed / emergencies</span><b>${t.n_missed_emergencies} / ${t.n_true_emergencies}</b></div><div><span>Dept accuracy</span><b>${(t.department_accuracy*100).toFixed(1)}%</b></div></div>
+    <p class="hint">Batch speed: ${M.latency_ms_per_case_batch} ms per patient. Test submission: ${M.n_test} visits, levels ${Object.entries(M.test_level_distribution).sort().map(([k,v])=>k+": "+v).join(", ")}.</p>`;
+  const W=META.wait; if(W){
+    const e=W.true_emergencies, a=W.everyone;
+    $("#wtiles").innerHTML=`
+      <div class="tile hero"><span>TRUE EMERGENCIES: MEAN WAIT</span><b>${e.prio_mean} min</b><small>was ${e.fcfs_mean} min under FCFS (−${Math.round((1-e.prio_mean/e.fcfs_mean)*100)}%)</small></div>
+      <div class="tile"><span>EMERGENCIES SEEN ≤ 15 MIN</span><b>${e.pct_seen_15min_prio}%</b><small>was ${e.pct_seen_15min_fcfs}%</small></div>
+      <div class="tile"><span>EMERGENCIES 90th PERCENTILE</span><b>${e.prio_p90} min</b><small>was ${e.fcfs_p90} min</small></div>
+      <div class="tile"><span>EVERYONE: MEAN WAIT</span><b>${a.prio_mean} min</b><small>FCFS ${a.fcfs_mean} min: same doctors, same total work</small></div>`;
+    const bl=W.by_true_level, mxw=Math.max(...Object.values(bl).map(x=>Math.max(x.fcfs_mean,x.prio_mean)));
+    $("#wlevel").innerHTML=Object.entries(bl).map(([k,x])=>`<div style="margin:8px 0"><b>${badge(+k)}</b> <span class="hint">n=${x.n}</span>`+hbars([["FCFS",x.fcfs_mean,"#9aa7b7"],["With triage",x.prio_mean,LC[k]]],mxw,v=>v.toFixed(0)+" min")+`</div>`).join("")+
+      `<p class="hint">Lower-priority patients wait somewhat longer. That's the trade-off triage makes on purpose. The FCFS replay reproduces the log's own consult-start timestamps (mean error ${W.fcfs_simulator_fidelity_mean_abs_error_min.toFixed(2)} min), so the simulator is trustworthy.</p>`;
+    const days=W.per_day, mxd=Math.max(...days.map(d=>Math.max(d.emerg_fcfs||0,d.emerg_prio||0)));
+    const Wd=460,Hd=240,P=34,bw=(Wd-2*P)/days.length;
+    let s=`<svg viewBox="0 0 ${Wd} ${Hd}" width="100%">`;
+    for(let i=0;i<=4;i++){const v=mxd*i/4,y=Hd-P-(v/mxd)*(Hd-2*P);s+=`<line x1="${P}" x2="${Wd-P}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${P-4}" y="${y+4}" text-anchor="end">${v.toFixed(0)}</text>`}
+    days.forEach((d,i)=>{const x=P+i*bw,h1=(d.emerg_fcfs||0)/mxd*(Hd-2*P),h2=(d.emerg_prio||0)/mxd*(Hd-2*P);
+      s+=`<rect x="${x+1}" y="${Hd-P-h1}" width="${bw/2-1.5}" height="${h1}" fill="#9aa7b7" rx="1.5"><title>${d.date} FCFS ${d.emerg_fcfs} min</title></rect><rect x="${x+bw/2}" y="${Hd-P-h2}" width="${bw/2-1.5}" height="${h2}" fill="var(--l4)" rx="1.5"><title>${d.date} triage ${d.emerg_prio} min</title></rect>`;
+      if(i%4===0) s+=`<text x="${x+bw/2}" y="${Hd-P+14}" text-anchor="middle">${d.date.slice(5)}</text>`});
+    $("#wday").innerHTML=s+`<text x="10" y="14">min</text></svg>`;
+  }
+}
+loadMeta().then(()=>{try{const t=localStorage.getItem("tab");if(t)document.querySelector(`#nav [data-t="${t}"]`)?.click()}catch(e){}});
+</script>
+<script>
+let mediaRecorder;
+let audioChunks = [];
+let audioStream;
+
+const startBtn = document.getElementById("startRecording");
+const stopBtn = document.getElementById("stopRecording");
+const complaintBox = document.getElementById("chief_complaint");
+const voiceStatus = document.getElementById("voiceStatus");
+
+startBtn.addEventListener("click", async () => {
+    try {
+        audioStream = await navigator.mediaDevices.getUserMedia({
+            audio: true
+        });
+
+        audioChunks = [];
+
+        mediaRecorder = new MediaRecorder(audioStream);
+
+        mediaRecorder.ondataavailable = (event) => {
+            if (event.data.size > 0) {
+                audioChunks.push(event.data);
+            }
+        };
+
+        mediaRecorder.onstop = async () => {
+            const audioBlob = new Blob(audioChunks, {
+                type: mediaRecorder.mimeType || "audio/webm"
+            });
+
+            voiceStatus.textContent = "Transcribing audio...";
+
+            const formData = new FormData();
+            formData.append("file", audioBlob, "recording.webm");
+
+            try {
+                const response = await fetch("/api/transcribe", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": audioBlob.type || "audio/webm"
+                    },
+                    body: audioBlob
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.error || result.message || "Transcription failed");
+                }
+
+                if (result.text) {
+                    complaintBox.value =
+                        complaintBox.value.trim()
+                        ? complaintBox.value.trim() + " " + result.text
+                        : result.text;
+
+                    voiceStatus.textContent = "Transcription complete. Please review the text.";
+                } else {
+                    voiceStatus.textContent = "No speech detected. Please try again.";
+                }
+
+            } catch (error) {
+                voiceStatus.textContent = "Error: " + error.message;
+            } finally {
+                audioStream.getTracks().forEach(track => track.stop());
+                audioStream = null;
+            }
+        };
+
+        mediaRecorder.start();
+
+        startBtn.disabled = true;
+        stopBtn.disabled = false;
+        voiceStatus.textContent = "Recording...";
+
+    } catch (error) {
+        voiceStatus.textContent = "Microphone error: " + error.message;
+    }
+});
+
+stopBtn.addEventListener("click", () => {
+    if (mediaRecorder && mediaRecorder.state === "recording") {
+        mediaRecorder.stop();
+        startBtn.disabled = false;
+        stopBtn.disabled = true;
+    }
+});
+</script>
+<script>
+/* ========== Interactive Enhancement: Magnetic Buttons & Cursor Effects ========== */
+(() => {
+  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!canHover || reduced) return;
+
+  const ring = document.createElement("div");
+  ring.id = "td-cursor-glow";
+  ring.setAttribute("aria-hidden", "true");
+  document.body.appendChild(ring);
+
+  let tx = -100, ty = -100, rx = -100, ry = -100, raf = 0;
+  let activeMag = null;
+  const MAG_SEL = ".btn, .chip, nav button";
+  const SPOT_SEL = ".card, .tile, .step, .verdict";
+  const ACT_SEL = "button, a, select, input, textarea, .chip, .badge, .flag, .recall-pill, .brand";
+
+  const resetMag = (el) => {
+    if (!el) return;
+    el.removeAttribute("data-mag");
+    el.dataset.mx = "0";
+    el.dataset.my = "0";
+    el.style.setProperty("--td-mag-x", "0px");
+    el.style.setProperty("--td-mag-y", "0px");
+  };
+
+  const tick = () => {
+    rx += (tx - rx) * 0.22;
+    ry += (ty - ry) * 0.22;
+    ring.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
+    if (Math.abs(tx - rx) > 0.1 || Math.abs(ty - ry) > 0.1) {
+      raf = requestAnimationFrame(tick);
+    } else {
+      raf = 0;
+    }
+  };
+
+  document.addEventListener("pointermove", (e) => {
+    if (e.pointerType && e.pointerType !== "mouse") return;
+    tx = e.clientX;
+    ty = e.clientY;
+    if (!ring.classList.contains("on")) {
+      rx = tx; ry = ty;
+      ring.classList.add("on");
+    }
+    if (!raf) raf = requestAnimationFrame(tick);
+
+    ring.classList.toggle("act", Boolean(e.target.closest(ACT_SEL)));
+
+    // Subtle cursor spotlight on cards, tiles, steps, and verdict banner
+    const spot = e.target.closest(SPOT_SEL);
+    if (spot) {
+      const sr = spot.getBoundingClientRect();
+      spot.style.setProperty("--td-cx", `${(e.clientX - sr.left).toFixed(1)}px`);
+      spot.style.setProperty("--td-cy", `${(e.clientY - sr.top).toFixed(1)}px`);
+    }
+
+    // Magnetic button pull + cursor sheen
+    const mag = e.target.closest(MAG_SEL);
+    if (activeMag && activeMag !== mag) {
+      resetMag(activeMag);
+      activeMag = null;
+    }
+    if (mag && !mag.disabled) {
+      const r = mag.getBoundingClientRect();
+      const prevX = parseFloat(mag.dataset.mx) || 0;
+      const prevY = parseFloat(mag.dataset.my) || 0;
+      const cx = r.left + r.width / 2 - prevX;
+      const cy = r.top + r.height / 2 - prevY;
+      const dx = e.clientX - cx;
+      const dy = e.clientY - cy;
+
+      const isBtn = mag.classList.contains("btn");
+      const isChip = mag.classList.contains("chip");
+      const k = isBtn ? 0.22 : isChip ? 0.18 : 0.16;
+      const maxX = isBtn ? 6 : isChip ? 4 : 3.5;
+      const maxY = isBtn ? 5 : isChip ? 3 : 2.5;
+      const mx = Math.max(-maxX, Math.min(maxX, dx * k));
+      const my = Math.max(-maxY, Math.min(maxY, dy * k));
+
+      mag.dataset.mag = "on";
+      mag.dataset.mx = mx.toFixed(2);
+      mag.dataset.my = my.toFixed(2);
+      mag.style.setProperty("--td-mag-x", `${mx.toFixed(2)}px`);
+      mag.style.setProperty("--td-mag-y", `${my.toFixed(2)}px`);
+      if (isBtn || isChip) {
+        mag.style.setProperty("--td-gx", `${(((e.clientX - (r.left - prevX)) / r.width) * 100).toFixed(1)}%`);
+        mag.style.setProperty("--td-gy", `${(((e.clientY - (r.top - prevY)) / r.height) * 100).toFixed(1)}%`);
+      }
+      activeMag = mag;
+    }
+  }, { passive: true });
+
+  document.addEventListener("pointerdown", () => ring.classList.add("down"), { passive: true });
+  document.addEventListener("pointerup", () => ring.classList.remove("down"), { passive: true });
+  document.addEventListener("pointerleave", () => {
+    ring.classList.remove("on", "act", "down");
+    resetMag(activeMag);
+    activeMag = null;
+  });
+  window.addEventListener("blur", () => {
+    ring.classList.remove("on", "act", "down");
+    resetMag(activeMag);
+    activeMag = null;
+  });
+})();
+</script>
+<script>
+/* ========== Demo Case Chip Icons (Enhancement Only — Zero Logic Changes) ========== */
+(() => {
+  const ICONS = [
+    [/chest pain/i, "#dc2626", `<path d="M19.5 12.6L12 20l-7.5-7.4A5 5 0 0 1 12 6a5 5 0 0 1 7.5 6.6Z"/>`],
+    [/heart attack|atypical/i, "#e11d48", `<path d="M19.5 12.6L12 20l-7.5-7.4A5 5 0 0 1 12 6a5 5 0 0 1 7.5 6.6Z"/><path d="M7 12h2l1.5-2.5 2 5L14 11l1 1h2"/>`],
+    [/spo2|under-reporter/i, "#0284c7", `<path d="M12 2.7l5.6 5.6a8 8 0 1 1-11.2 0Z"/><path d="M9.5 15a2.5 2.5 0 0 0 4.5 1.5"/>`],
+    [/infant|febrile|temp/i, "#d97706", `<path d="M14 14.76V4a2 2 0 1 0-4 0v10.76a4 4 0 1 0 4 0Z"/><path d="M12 10v6"/>`],
+    [/snake/i, "#65a30d", `<path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/>`],
+    [/tooth|over-reporter/i, "#7c3aed", `<circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01"/><path d="M8.5 14.5a4 4 0 0 0 7 0"/>`],
+    [/unassessable|blank/i, "#6a3fb5", `<circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 1 1 3.7 2.4c-.7.4-1.2.9-1.2 1.8v.6"/><path d="M12 17h.01"/>`],
+    [/mis-entered|vitals/i, "#0f5fa8", `<path d="M2 12h4l2-5 4 10 3-7 2 2h5"/>`],
+    [/diarrhoea|child|dehydrat/i, "#0891b2", `<path d="M7 16.3c2.2 0 4-1.8 4-4 0-3.3-4-7.3-4-7.3S3 9 3 12.3c0 2.2 1.8 4 4 4Z"/><path d="M17 19c1.9 0 3.5-1.6 3.5-3.5 0-2.8-3.5-6.5-3.5-6.5s-3.5 3.7-3.5 6.5c0 1.9 1.6 3.5 3.5 3.5Z"/>`],
+    [/pregnan/i, "#db2777", `<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5 5 0 0 0 12 6a5 5 0 0 0-10 2.5c0 2.3 1.5 4 3 5.5l7 7Z"/>`],
+    [/dengue|bleed|telugu/i, "#ea580c", `<path d="M12 2l8 3.5V11c0 5-3.4 9.5-8 11-4.6-1.5-8-6-8-11V5.5L12 2Z"/><path d="M12 8v4M12 16h.01"/>`],
+    [/refill|prescription/i, "#2f8f46", `<path d="M10.5 20.5a4.95 4.95 0 0 1-7-7l10-10a4.95 4.95 0 0 1 7 7Z"/><path d="M8.5 8.5l7 7"/>`]
+  ];
+  const FALLBACK = ["#0f5fa8", `<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>`];
+
+  const decorate = () => {
+    const box = document.getElementById("samples");
+    if (!box) return;
+    box.querySelectorAll(".chip").forEach((chip) => {
+      if (chip.dataset.icoDone) return;
+      const text = chip.textContent || "";
+      const match = ICONS.find(([re]) => re.test(text));
+      const color = match ? match[1] : FALLBACK[0];
+      const body = match ? match[2] : FALLBACK[1];
+      chip.insertAdjacentHTML(
+        "afterbegin",
+        `<svg class="ico ico-chip" viewBox="0 0 24 24" aria-hidden="true" style="color:${color}">${body}</svg>`
+      );
+      chip.dataset.icoDone = "1";
+    });
+  };
+
+  const target = document.getElementById("samples");
+  if (target) {
+    decorate();
+    new MutationObserver(decorate).observe(target, { childList: true });
+  }
+})();
+</script>
+</body>
+</html>
